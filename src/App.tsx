@@ -1,15 +1,31 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Compass, GraduationCap, Scale } from 'lucide-react';
-import { ASTRONOMY_DATA } from './data/astronomyData';
-import { DISCOVERY_MISSIONS } from './data/learningActivities';
+import { ASTRONOMY_DATA, NAV_ORDER } from './data/astronomyData';
+import { DISCOVERY_MISSIONS, getExplorerRank } from './data/learningActivities';
 import type { MilkyWayEngine } from './engine/MilkyWayEngine';
-import type { BodyId, PlanetBodyId } from './types/astronomy';
+import type { BodyId, ExplorerRank, PlanetBodyId } from './types/astronomy';
 import { SpaceViewport } from './components/SpaceViewport';
 import { SimulationToolbar } from './components/SimulationToolbar';
 import { LearningPanel } from './components/LearningPanel';
 import { MissionBanner } from './components/MissionBanner';
 import { QuizModal } from './components/QuizModal';
 import { SizeComparisonModal } from './components/SizeComparisonModal';
+import { ScaleJourney } from './components/ScaleJourney';
+import { ExplorerBadge } from './components/ExplorerBadge';
+import { Confetti } from './components/Confetti';
+
+const DISCOVERED_STORAGE_KEY = 'mwe:discovered';
+
+function loadDiscovered(): BodyId[] {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(DISCOVERED_STORAGE_KEY) ?? '[]');
+    return Array.isArray(parsed)
+      ? parsed.filter((id): id is BodyId => NAV_ORDER.includes(id as BodyId))
+      : [];
+  } catch {
+    return [];
+  }
+}
 
 export function App() {
   const engineRef = useRef<MilkyWayEngine | null>(null);
@@ -27,20 +43,48 @@ export function App() {
   const [missionOpen, setMissionOpen] = useState(false);
   const [missionIndex, setMissionIndex] = useState(0);
   const [missionSolved, setMissionSolved] = useState(false);
+  const [completedMissions, setCompletedMissions] = useState<number[]>([]);
 
   const [quizOpen, setQuizOpen] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
+
+  const [discovered, setDiscovered] = useState<BodyId[]>(loadDiscovered);
+  const [rankUp, setRankUp] = useState<ExplorerRank | null>(null);
+  const rankRef = useRef(getExplorerRank(discovered.length).rank);
+
+  useEffect(() => {
+    setDiscovered((prev) => (prev.includes(selectedTopicId) ? prev : [...prev, selectedTopicId]));
+  }, [selectedTopicId]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(DISCOVERED_STORAGE_KEY, JSON.stringify(discovered));
+    } catch {
+      // Storage may be unavailable (private mode); progress simply won't persist.
+    }
+    const { rank } = getExplorerRank(discovered.length);
+    if (rank !== rankRef.current) {
+      rankRef.current = rank;
+      setRankUp(rank);
+    }
+  }, [discovered]);
+
+  useEffect(() => {
+    if (!rankUp) return;
+    const timer = setTimeout(() => setRankUp(null), 4000);
+    return () => clearTimeout(timer);
+  }, [rankUp]);
 
   const checkMission = useCallback(
     (topicId: BodyId, moonId: string | null) => {
       if (!missionOpen || missionSolved) return;
       const m = DISCOVERY_MISSIONS[missionIndex];
-      if (m.moonId) {
-        if (topicId === m.targetId && moonId === m.moonId) {
-          setMissionSolved(true);
-        }
-      } else if (topicId === m.targetId) {
+      const solved = m.moonId
+        ? topicId === m.targetId && moonId === m.moonId
+        : topicId === m.targetId;
+      if (solved) {
         setMissionSolved(true);
+        setCompletedMissions((prev) => (prev.includes(missionIndex) ? prev : [...prev, missionIndex]));
       }
     },
     [missionOpen, missionSolved, missionIndex],
@@ -94,41 +138,47 @@ export function App() {
     [focusPlanetId],
   );
 
-  const scaleBadgeLabel =
-    scaleStage === 1
-      ? 'Skala 1: Galaksi Bimasakti (~105.700 thn cahaya)'
-      : scaleStage === 2
-        ? 'Skala 2: Sistem Tata Surya (~80 SA)'
-        : `Skala 3: Sistem ${ASTRONOMY_DATA[focusPlanetId].name} & Satelit Alami`;
-
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 px-3 py-3 sm:px-5 sm:py-4">
-      <div className="max-w-7xl mx-auto space-y-3.5">
+    <div className="relative min-h-screen text-slate-100 px-3 py-3 sm:px-5 sm:py-5">
+      <div aria-hidden className="starfield" />
+
+      <div className="relative z-10 max-w-7xl mx-auto space-y-4">
         {/* Top Header */}
-        <header className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/90">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-white">
-                Milky Way Explorer 3D
-              </h1>
-              <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300">
-                {scaleBadgeLabel}
-              </span>
+        <header className="space-card px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-sky-500 flex items-center justify-center text-3xl shadow-lg shadow-violet-500/40 shrink-0">
+              <span className="animate-float inline-block">🚀</span>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Media Pembelajaran Interaktif — Eksplorasi 3D dari Galaksi Bimasakti hingga Planet
-              &amp; Satelit Alaminya
-            </p>
+            <div className="min-w-0">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gradient-cosmic leading-none">
+                Milky Way Explorer
+              </h1>
+              <p className="text-xs sm:text-sm text-indigo-200/80 mt-1 font-semibold">
+                Petualangan 3D dari Galaksi Bimasakti sampai bulan-bulan planet ✨
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <ExplorerBadge discoveredCount={discovered.length} />
+        </header>
+
+        {/* Scale level stepper & learning activities */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <ScaleJourney
+            scaleStage={scaleStage}
+            focusPlanetId={focusPlanetId}
+            onSelectObject={(id) => handleSelectObject(id)}
+          />
+
+          <div className="grid grid-cols-3 gap-2 w-full sm:w-auto sm:flex sm:items-center">
             <button
               type="button"
               onClick={() => setCompareOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700 text-amber-300 hover:border-amber-400/60 transition cursor-pointer"
+              className="btn-chunky [--edge:#b45309] inline-flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-2 rounded-2xl text-sm font-extrabold bg-amber-400 text-amber-950 cursor-pointer"
             >
-              <Scale className="w-3.5 h-3.5" />
-              <span>Skala Ukuran</span>
+              <Scale className="w-4 h-4 shrink-0" />
+              <span className="sm:hidden">Skala</span>
+              <span className="hidden sm:inline">Skala Ukuran</span>
             </button>
 
             <button
@@ -137,32 +187,35 @@ export function App() {
                 setMissionOpen((o) => !o);
                 setMissionSolved(false);
               }}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+              aria-pressed={missionOpen}
+              className={`btn-chunky [--edge:#047857] inline-flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-2 rounded-2xl text-sm font-extrabold cursor-pointer ${
                 missionOpen
-                  ? 'bg-sky-500/20 border-sky-400 text-sky-300'
-                  : 'bg-slate-900 border-slate-700 text-slate-200 hover:border-slate-500'
+                  ? 'bg-emerald-300 text-emerald-950 ring-2 ring-white/70'
+                  : 'bg-emerald-400 text-emerald-950'
               }`}
             >
-              <Compass className="w-3.5 h-3.5" />
-              <span>Misi Cari Objek</span>
+              <Compass className="w-4 h-4 shrink-0" />
+              <span className="sm:hidden">Misi</span>
+              <span className="hidden sm:inline">Misi Cari Objek</span>
             </button>
 
             <button
               type="button"
               onClick={() => setQuizOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition shadow-md shadow-sky-500/20 cursor-pointer"
+              className="btn-chunky [--edge:#9d174d] inline-flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2 rounded-2xl text-sm font-extrabold bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white cursor-pointer"
             >
-              <GraduationCap className="w-4 h-4" />
-              <span>Kuis Pembelajaran</span>
+              <GraduationCap className="w-4 h-4 shrink-0" />
+              <span>Kuis Seru!</span>
             </button>
           </div>
-        </header>
+        </div>
 
         {/* Active Classroom Discovery Mission */}
         {missionOpen && (
           <MissionBanner
             missionIndex={missionIndex}
             solved={missionSolved}
+            completedMissions={completedMissions}
             onNext={() => {
               setMissionIndex((i) => (i + 1) % DISCOVERY_MISSIONS.length);
               setMissionSolved(false);
@@ -173,7 +226,7 @@ export function App() {
 
         {/* Main Two-Column Responsive Layout */}
         <main className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <div className="lg:col-span-8 space-y-3 min-w-0">
+          <div className="lg:col-span-8 space-y-4 min-w-0">
             <SpaceViewport
               engineRef={engineRef}
               zoom={zoom}
@@ -185,6 +238,7 @@ export function App() {
 
             <SimulationToolbar
               selectedTopicId={selectedTopicId}
+              discovered={discovered}
               speed={speed}
               showLabels={showLabels}
               showOrbits={showOrbits}
@@ -203,15 +257,18 @@ export function App() {
               }}
             />
 
-            <p className="text-xs text-slate-500 px-1">
-              *Catatan Pembelajaran: Jarak orbit dan ukuran bola planet pada ruang 3D menggunakan
-              skala visual terkompresi agar seluruh planet serta satelit alaminya mudah diamati.
-              Gunakan tombol <strong className="text-slate-400">Skala Ukuran</strong> di kanan atas
-              untuk melihat perbandingan diameter asli.
+            <p className="flex gap-2 text-xs sm:text-sm text-indigo-200/70 px-1 leading-relaxed">
+              <span aria-hidden>📏</span>
+              <span>
+                <strong className="text-indigo-100">Catatan:</strong> jarak orbit dan ukuran planet
+                di ruang 3D sengaja diperkecil/diperbesar agar semua planet dan bulannya mudah
+                diamati. Tekan tombol <strong className="text-amber-300">Skala Ukuran</strong> untuk
+                melihat perbandingan diameter aslinya.
+              </span>
             </p>
           </div>
 
-          <div className="lg:col-span-4 min-w-0">
+          <div className="lg:col-span-4 min-w-0 lg:sticky lg:top-4">
             <LearningPanel
               selectedTopicId={selectedTopicId}
               selectedMoonId={selectedMoonId}
@@ -222,6 +279,24 @@ export function App() {
           </div>
         </main>
       </div>
+
+      {rankUp && (
+        <div
+          role="status"
+          className="fixed top-4 left-1/2 z-[60] animate-slide-down rounded-3xl bg-gradient-to-r from-amber-400 via-pink-500 to-fuchsia-600 p-[2px] shadow-2xl shadow-fuchsia-500/40"
+        >
+          <div className="relative overflow-hidden flex items-center gap-3 rounded-3xl bg-[#1a1440] px-5 py-3">
+            <Confetti />
+            <span className="text-4xl animate-float">{rankUp.icon}</span>
+            <div>
+              <div className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                Naik Pangkat! 🎉
+              </div>
+              <div className="font-display text-xl font-bold text-white">{rankUp.title}</div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {quizOpen && (
         <QuizModal

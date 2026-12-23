@@ -1,19 +1,39 @@
 import { useState } from 'react';
-import { Telescope, X } from 'lucide-react';
+import { RotateCcw, Telescope } from 'lucide-react';
 import { QUIZ_QUESTIONS } from '../data/learningActivities';
 import type { BodyId } from '../types/astronomy';
+import { Confetti } from './Confetti';
+import { ModalShell } from './ModalShell';
 
 interface QuizModalProps {
   onClose: () => void;
   onJumpToObject: (id: BodyId, moonId?: string) => void;
 }
 
+const OPTION_STYLES = [
+  { shape: '▲', base: 'bg-rose-500 [--edge:#9f1239]' },
+  { shape: '◆', base: 'bg-sky-500 [--edge:#075985]' },
+  { shape: '●', base: 'bg-amber-500 [--edge:#92400e]' },
+  { shape: '■', base: 'bg-emerald-500 [--edge:#065f46]' },
+];
+
+function getResult(score: number, total: number) {
+  const ratio = score / total;
+  if (ratio >= 0.85) return { stars: 3, title: 'Luar Biasa! Kamu Ahli Astronomi!', icon: '🏆' };
+  if (ratio >= 0.6) return { stars: 2, title: 'Keren! Sedikit lagi jadi ahli!', icon: '🌟' };
+  if (ratio >= 0.3) return { stars: 1, title: 'Bagus! Ayo jelajahi lagi!', icon: '🚀' };
+  return { stars: 0, title: 'Tetap semangat, Penjelajah!', icon: '💪' };
+}
+
 export function QuizModal({ onClose, onJumpToObject }: QuizModalProps) {
   const [qIdx, setQIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
+  const [finished, setFinished] = useState(false);
 
+  const total = QUIZ_QUESTIONS.length;
   const q = QUIZ_QUESTIONS[qIdx];
+  const isCorrect = chosen === q.answer;
 
   const handleChoose = (idx: number) => {
     if (chosen !== null) return;
@@ -24,104 +44,158 @@ export function QuizModal({ onClose, onJumpToObject }: QuizModalProps) {
   };
 
   const handleNext = () => {
-    if (qIdx < QUIZ_QUESTIONS.length - 1) {
+    if (qIdx < total - 1) {
       setQIdx((i) => i + 1);
       setChosen(null);
     } else {
-      setQIdx(0);
-      setScore(0);
-      setChosen(null);
+      setFinished(true);
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700/80 p-5 space-y-4 shadow-2xl">
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-800">
-          <div>
-            <span className="text-xs font-semibold text-sky-400">Evaluasi Media Pembelajaran</span>
-            <h3 className="text-base sm:text-lg font-bold text-white">
-              Kuis Bimasakti, Planet &amp; Satelit Alami
-            </h3>
+  const handleRestart = () => {
+    setQIdx(0);
+    setScore(0);
+    setChosen(null);
+    setFinished(false);
+  };
+
+  if (finished) {
+    const result = getResult(score, total);
+    return (
+      <ModalShell icon="🎓" eyebrow="Hasil Kuis" title="Kuis Selesai!" onClose={onClose}>
+        {result.stars >= 2 && <Confetti />}
+        <div className="text-center space-y-3 py-2">
+          <div className="text-6xl animate-float inline-block">{result.icon}</div>
+          <div className="flex justify-center gap-2 text-4xl" aria-label={`${result.stars} dari 3 bintang`}>
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                className={`animate-pop-in ${i < result.stars ? '' : 'grayscale opacity-30'}`}
+                style={{ animationDelay: `${i * 0.15}s` }}
+              >
+                ⭐
+              </span>
+            ))}
           </div>
+          <p className="font-display text-2xl font-bold text-white">{result.title}</p>
+          <p className="text-base font-bold text-white/80">
+            Skor kamu: <span className="text-amber-300 text-xl">{score}</span> dari {total} soal
+          </p>
+        </div>
+        <div className="flex flex-wrap justify-center gap-2">
+          <button
+            type="button"
+            onClick={handleRestart}
+            className="btn-chunky [--edge:#9d174d] inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-base font-extrabold bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+            Main Lagi
+          </button>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl border border-slate-700 text-slate-400 hover:text-white transition cursor-pointer"
+            className="btn-chunky [--edge:#312e81] px-5 py-2.5 rounded-2xl text-base font-extrabold bg-indigo-500 text-white cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            Lanjut Menjelajah 🚀
           </button>
         </div>
+      </ModalShell>
+    );
+  }
 
-        <div className="flex items-center justify-between text-xs text-slate-400">
-          <span>
-            Soal {qIdx + 1} dari {QUIZ_QUESTIONS.length}
+  return (
+    <ModalShell icon="🧠" eyebrow="Kuis Seru" title="Bimasakti, Planet & Satelit" onClose={onClose}>
+      {chosen !== null && isCorrect && <Confetti key={qIdx} />}
+
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between text-sm font-extrabold">
+          <span className="text-white/75">
+            Soal {qIdx + 1} / {total}
           </span>
-          <span className="font-bold text-slate-200">
-            Skor: {score} / {QUIZ_QUESTIONS.length}
+          <span className="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300">
+            ⭐ {score} poin
           </span>
         </div>
-
-        <p className="text-sm sm:text-base font-semibold text-slate-100 leading-snug">{q.q}</p>
-
-        <div className="space-y-2">
-          {q.options.map((opt, idx) => {
-            let style =
-              'bg-slate-950 border-slate-800 text-slate-200 hover:border-slate-600 font-medium';
-            if (chosen !== null) {
-              if (idx === q.answer) {
-                style = 'bg-emerald-950/50 border-emerald-400 text-emerald-300 font-bold';
-              } else if (idx === chosen) {
-                style = 'bg-rose-950/50 border-rose-400 text-rose-300 font-semibold';
-              } else {
-                style = 'bg-slate-950/50 border-slate-800/60 text-slate-500';
-              }
-            }
-
-            return (
-              <button
-                key={opt}
-                type="button"
-                onClick={() => handleChoose(idx)}
-                className={`w-full text-left p-3 rounded-xl text-xs sm:text-sm border transition cursor-pointer ${style}`}
-              >
-                {String.fromCharCode(65 + idx)}. {opt}
-              </button>
-            );
-          })}
+        <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-pink-400 to-fuchsia-500 transition-[width] duration-500"
+            style={{ width: `${((qIdx + (chosen !== null ? 1 : 0)) / total) * 100}%` }}
+          />
         </div>
-
-        {chosen !== null && (
-          <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-            <p className="text-xs leading-relaxed text-slate-200">
-              <strong className={chosen === q.answer ? 'text-emerald-400' : 'text-rose-400'}>
-                {chosen === q.answer ? '✅ Jawaban Benar! ' : '❌ Kurang Tepat. '}
-              </strong>
-              {q.exp}
-            </p>
-            <div className="flex items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onJumpToObject(q.target, q.moon);
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700 text-sky-300 hover:border-sky-500 transition cursor-pointer"
-              >
-                <Telescope className="w-3.5 h-3.5" />
-                <span>Lihat Objek di 3D</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition cursor-pointer"
-              >
-                {qIdx < QUIZ_QUESTIONS.length - 1 ? 'Soal Berikutnya →' : 'Ulangi Kuis ↻'}
-              </button>
-            </div>
-          </div>
-        )}
       </div>
-    </div>
+
+      <p key={qIdx} className="font-display text-lg sm:text-xl font-semibold text-white leading-snug animate-pop-in">
+        {q.q}
+      </p>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {q.options.map((opt, idx) => {
+          const style = OPTION_STYLES[idx % OPTION_STYLES.length];
+          let state = 'btn-chunky';
+          let mark = '';
+          if (chosen !== null) {
+            if (idx === q.answer) {
+              state = 'ring-4 ring-white scale-[1.02]';
+              mark = '✅';
+            } else if (idx === chosen) {
+              state = 'opacity-80 animate-shake';
+              mark = '❌';
+            } else {
+              state = 'opacity-35';
+            }
+          }
+          return (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => handleChoose(idx)}
+              disabled={chosen !== null}
+              className={`${style.base} ${state} relative w-full min-h-16 text-left px-3.5 py-3 rounded-2xl text-sm sm:text-[15px] font-extrabold text-white flex items-center gap-3 transition cursor-pointer disabled:cursor-default`}
+            >
+              <span aria-hidden className="w-8 h-8 rounded-xl bg-black/20 flex items-center justify-center shrink-0">
+                {style.shape}
+              </span>
+              <span className="flex-1 leading-snug">{opt}</span>
+              {mark && <span className="text-xl shrink-0">{mark}</span>}
+            </button>
+          );
+        })}
+      </div>
+
+      {chosen !== null && (
+        <div
+          className={`p-4 rounded-2xl border-2 space-y-3 animate-pop-in ${
+            isCorrect ? 'bg-emerald-500/10 border-emerald-400/50' : 'bg-rose-500/10 border-rose-400/50'
+          }`}
+        >
+          <p className="text-sm leading-relaxed text-white/90">
+            <strong className={`font-display text-base ${isCorrect ? 'text-emerald-300' : 'text-rose-300'}`}>
+              {isCorrect ? '🎉 Benar sekali! ' : '😅 Hampir! '}
+            </strong>
+            {q.exp}
+          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onJumpToObject(q.target, q.moon);
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-white/5 border border-white/20 text-sky-200 hover:border-sky-300 transition cursor-pointer"
+            >
+              <Telescope className="w-4 h-4" />
+              <span>Lihat di 3D</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              className="btn-chunky [--edge:#9d174d] px-5 py-2 rounded-2xl text-sm font-extrabold bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white cursor-pointer"
+            >
+              {qIdx < total - 1 ? 'Soal Berikutnya →' : 'Lihat Hasil 🏁'}
+            </button>
+          </div>
+        </div>
+      )}
+    </ModalShell>
   );
 }
