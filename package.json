@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Media Pembelajaran Interaktif 3D: Eksplorasi Galaksi Bimasakti, Tata Surya, Planet, dan Satelit Alami",
+  "description": "Interactive 3D astronomy learning app for exploring the Milky Way galaxy, Solar System, planets, and natural satellites",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

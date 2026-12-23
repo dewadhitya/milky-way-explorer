@@ -1,25 +1,40 @@
 # Milky Way Explorer (`milky-way-explorer`)
 
-Media pembelajaran interaktif 3D berbasis **Three.js + React + TypeScript + Tailwind CSS** untuk mengeksplorasi astronomi secara berkesinambungan:
+An interactive 3D astronomy learning application built with **Three.js, React, TypeScript, and Tailwind CSS** for exploring the cosmos across three continuous scales—from our home galaxy down to individual planets and their natural satellites.
 
-1. **Skala 1 — Galaksi Bimasakti (`~105.700 tahun cahaya`)**: Visualisasi 3D *barred spiral galaxy* (SBbc) dengan puluhan ribu partikel bintang GPU, nebula H-II, lubang hitam pusat **Sagittarius A\***, empat lengan utama, serta lokasi Tata Surya di **Lengan Orion**.
-2. **Skala 2 — Sistem Tata Surya (`~80 SA`)**: Transisi kamera *zoom-in* mulus dari Lengan Orion menuju Matahari, 8 planet, **Sabuk Asteroid**, dan **Pluto (Planet Katai)** sesuai kecepatan orbit relatif Hukum Kepler.
-3. **Skala 3 — Sistem Planet & Satelit Alami**: Bola planet 3D bertekstur prosedural lengkap dengan pencahayaan, atmosfer, kemiringan sumbu, cincin 3D (Saturnus & Uranus), serta orbit **satelit alami** utama yang dapat diklik satu per satu.
+## Multi-Scale 3D Exploration
 
-## Fitur Media Pembelajaran
-- **Kartu Materi Ilmiah & Fakta Astronomi**: Klasifikasi, metrik fisik asli, alasan ilmiah planet tanpa bulan, dan *Tahukah Kamu?*.
-- **Perbandingan Ukuran Planet**: Visualisasi skala ukuran asli planet terhadap Bumi & Matahari.
-- **Misi Cari Objek**: Tantangan eksplorasi interaktif untuk siswa menemukan planet atau bulan berdasarkan ciri ilmiahnya.
-- **Kuis Pembelajaran**: Evaluasi pilihan ganda lengkap dengan skor, pembahasan ilmiah, dan tombol lompat langsung ke objek 3D.
+1. **Scale 1 — The Milky Way Galaxy (`~105,700 light-years`)**
+   3D barred spiral galaxy (*SBbc*) visualization powered by 14,000+ GPU particles, H-II emission nebulae, the central supermassive black hole **Sagittarius A\***, four primary spiral arms, and our Solar System's location inside the **Orion Spur**.
+2. **Scale 2 — The Solar System (`~80 AU`)**
+   Seamless zoom transition from the Orion Spur into the **Sun**, all **8 planets**, the **3D Asteroid Belt**, and **Pluto (Dwarf Planet)** orbiting at relative Keplerian speeds.
+3. **Scale 3 — Planetary Systems & Natural Satellites**
+   Close-up 3D procedural planet globes featuring realistic sunlight & atmospheric shading, axial tilts, rotating cloud layers, 3D planetary rings (**Saturn** & **Uranus**), and clickable 3D orbits of major **natural satellites** (including retrograde **Triton**, hazy **Titan**, volcanic **Io**, icy **Europa**, **Ganymede**, **Phobos & Deimos**, **Charon**, and more).
 
-## Menjalankan Proyek
+## Educational Features
+
+- **Scientific Fact Cards & Metrics**: Astronomical classifications, real physical measurements, scientific explanations for moonless inner planets (Mercury & Venus), and *"Did You Know?"* highlights (presented in Indonesian for classroom learning).
+- **True Planet Size Comparison**: Proportional side-by-side diameter comparison of all planets relative to Earth and Jupiter.
+- **Discovery Missions**: Interactive exploration challenges prompting learners to locate specific planets or moons in 3D space based on scientific clues.
+- **Interactive Astronomy Quiz**: Multiple-choice evaluation with live scoring, detailed scientific explanations, and one-click camera jumps to inspect the corresponding 3D celestial body.
+
+## Tech Stack
+
+- **3D Rendering**: [Three.js](https://threejs.org/) (WebGL, GPU particle systems, procedural `CanvasTexture` planetary maps, 3D raycasting)
+- **Frontend**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- **Styling & Icons**: [Tailwind CSS v4](https://tailwindcss.com/) + [Lucide Icons](https://lucide.dev/)
+- **Bundler**: [Vite](https://vite.dev/)
+
+## Getting Started
+
+Install dependencies and start the development server:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Build untuk produksi:
+Type-check and build for production:
 
 ```bash
 npm run build
