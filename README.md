@@ -2,7 +2,7 @@
 
 An interactive 3D astronomy learning application built with **Three.js, React, TypeScript, and Tailwind CSS** for exploring the cosmos across three continuous scales—from our home galaxy down to individual planets and their natural satellites.
 
-**Live Demo:** https://milky-way-explorer.tower-building-game.workers.dev
+**Live Demo:** https://milky-way-explorer.dekom.workers.dev/
 
 ## Multi-Scale 3D Exploration
 
