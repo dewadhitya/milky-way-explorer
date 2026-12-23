@@ -38,7 +38,7 @@ export function SizeComparisonModal({ onClose, onSelectPlanet }: SizeComparisonM
 
       {/* Visual Side-by-Side Proportional Spheres */}
       <div className="p-4 rounded-3xl bg-[#05051a]/80 border border-white/10 overflow-x-auto">
-        <div className="flex items-end justify-between gap-4 min-w-[620px] pt-4 pb-2 px-2">
+        <div className="flex items-end justify-between gap-4 min-w-[700px] pt-4 pb-2 px-2">
           {planetsOnly.map((pid) => {
             const p = ASTRONOMY_DATA[pid];
             const dKm = p.diameterKm ?? 5000;
@@ -58,7 +58,10 @@ export function SizeComparisonModal({ onClose, onSelectPlanet }: SizeComparisonM
                 }}
                 className="group flex flex-col items-center gap-2 cursor-pointer rounded-2xl p-1.5 hover:bg-white/5 transition"
               >
-                <div className="h-[140px] flex items-center justify-center relative">
+                <div
+                  style={p.ringType === 'saturn' ? { minWidth: `${Math.round(px * 2)}px` } : undefined}
+                  className="h-[140px] flex items-center justify-center relative"
+                >
                   <div
                     style={{
                       width: `${px}px`,
@@ -86,10 +89,10 @@ export function SizeComparisonModal({ onClose, onSelectPlanet }: SizeComparisonM
                   <div className="text-sm font-extrabold text-white group-hover:text-fuchsia-300">
                     {p.shortName}
                   </div>
-                  <div className="text-[11px] font-semibold text-white/55">
+                  <div className="text-[11px] font-semibold text-white/55 whitespace-nowrap">
                     {dKm.toLocaleString('id-ID')} km
                   </div>
-                  <div className="mt-0.5 inline-block px-1.5 rounded-full bg-sky-400/15 text-[11px] font-extrabold text-sky-300">
+                  <div className="mt-0.5 inline-block px-1.5 rounded-full bg-sky-400/15 text-[11px] font-extrabold text-sky-300 whitespace-nowrap">
                     {ratioEarth}× Bumi
                   </div>
                 </div>

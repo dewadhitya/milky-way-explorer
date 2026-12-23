@@ -27,6 +27,11 @@ function loadDiscovered(): BodyId[] {
   }
 }
 
+function mergeDiscovered(current: BodyId[], incoming: BodyId[]): BodyId[] {
+  const extra = incoming.filter((id) => !current.includes(id));
+  return extra.length > 0 ? [...current, ...extra] : current;
+}
+
 export function App() {
   const engineRef = useRef<MilkyWayEngine | null>(null);
 
@@ -42,8 +47,8 @@ export function App() {
 
   const [missionOpen, setMissionOpen] = useState(false);
   const [missionIndex, setMissionIndex] = useState(0);
-  const [missionSolved, setMissionSolved] = useState(false);
   const [completedMissions, setCompletedMissions] = useState<number[]>([]);
+  const missionSolved = completedMissions.includes(missionIndex);
 
   const [quizOpen, setQuizOpen] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
@@ -57,10 +62,25 @@ export function App() {
   }, [selectedTopicId]);
 
   useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== DISCOVERED_STORAGE_KEY) return;
+      setDiscovered((prev) => mergeDiscovered(prev, loadDiscovered()));
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  useEffect(() => {
+    // Merge with stored progress first so discoveries from other tabs are never overwritten.
+    const merged = mergeDiscovered(discovered, loadDiscovered());
     try {
-      localStorage.setItem(DISCOVERED_STORAGE_KEY, JSON.stringify(discovered));
+      localStorage.setItem(DISCOVERED_STORAGE_KEY, JSON.stringify(merged));
     } catch {
       // Storage may be unavailable (private mode); progress simply won't persist.
+    }
+    if (merged !== discovered) {
+      setDiscovered(merged);
+      return;
     }
     const { rank } = getExplorerRank(discovered.length);
     if (rank !== rankRef.current) {
@@ -83,7 +103,6 @@ export function App() {
         ? topicId === m.targetId && moonId === m.moonId
         : topicId === m.targetId;
       if (solved) {
-        setMissionSolved(true);
         setCompletedMissions((prev) => (prev.includes(missionIndex) ? prev : [...prev, missionIndex]));
       }
     },
@@ -183,10 +202,7 @@ export function App() {
 
             <button
               type="button"
-              onClick={() => {
-                setMissionOpen((o) => !o);
-                setMissionSolved(false);
-              }}
+              onClick={() => setMissionOpen((o) => !o)}
               aria-pressed={missionOpen}
               className={`btn-chunky [--edge:#047857] inline-flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-2 rounded-2xl text-sm font-extrabold cursor-pointer ${
                 missionOpen
@@ -216,10 +232,7 @@ export function App() {
             missionIndex={missionIndex}
             solved={missionSolved}
             completedMissions={completedMissions}
-            onNext={() => {
-              setMissionIndex((i) => (i + 1) % DISCOVERY_MISSIONS.length);
-              setMissionSolved(false);
-            }}
+            onNext={() => setMissionIndex((i) => (i + 1) % DISCOVERY_MISSIONS.length)}
             onClose={() => setMissionOpen(false)}
           />
         )}

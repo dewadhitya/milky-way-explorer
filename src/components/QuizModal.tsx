@@ -11,10 +11,10 @@ interface QuizModalProps {
 }
 
 const OPTION_STYLES = [
-  { shape: '▲', base: 'bg-rose-500 [--edge:#9f1239]' },
-  { shape: '◆', base: 'bg-sky-500 [--edge:#075985]' },
-  { shape: '●', base: 'bg-amber-500 [--edge:#92400e]' },
-  { shape: '■', base: 'bg-emerald-500 [--edge:#065f46]' },
+  { shape: '▲', base: 'bg-rose-700 [--edge:#4c0519]' },
+  { shape: '◆', base: 'bg-sky-700 [--edge:#082f49]' },
+  { shape: '●', base: 'bg-amber-700 [--edge:#451a03]' },
+  { shape: '■', base: 'bg-emerald-700 [--edge:#022c22]' },
 ];
 
 function getResult(score: number, total: number) {
@@ -138,7 +138,7 @@ export function QuizModal({ onClose, onJumpToObject }: QuizModalProps) {
               state = 'ring-4 ring-white scale-[1.02]';
               mark = '✅';
             } else if (idx === chosen) {
-              state = 'opacity-80 animate-shake';
+              state = 'ring-4 ring-rose-300/70 animate-shake';
               mark = '❌';
             } else {
               state = 'opacity-35';
