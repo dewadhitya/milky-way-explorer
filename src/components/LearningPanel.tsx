@@ -89,7 +89,7 @@ export function LearningPanel({
         <button
           type="button"
           onClick={zoomCta.onClick}
-          className="btn-chunky [--edge:#4338ca] w-full py-3 px-4 rounded-2xl text-sm sm:text-base font-extrabold bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 text-white flex items-center justify-center gap-2 cursor-pointer"
+          className="btn-chunky [--edge:#312e81] w-full py-3 px-4 rounded-2xl text-sm sm:text-base font-extrabold bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-700 text-white flex items-center justify-center gap-2 cursor-pointer"
         >
           <Search className="w-5 h-5" />
           <span>{zoomCta.label}</span>

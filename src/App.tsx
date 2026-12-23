@@ -218,7 +218,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setQuizOpen(true)}
-              className="btn-chunky [--edge:#9d174d] inline-flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2 rounded-2xl text-sm font-extrabold bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white cursor-pointer"
+              className="btn-chunky [--edge:#831843] inline-flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2 rounded-2xl text-sm font-extrabold bg-gradient-to-r from-pink-700 to-fuchsia-700 text-white cursor-pointer"
             >
               <GraduationCap className="w-4 h-4 shrink-0" />
               <span>Kuis Seru!</span>
@@ -233,6 +233,10 @@ export function App() {
             solved={missionSolved}
             completedMissions={completedMissions}
             onNext={() => setMissionIndex((i) => (i + 1) % DISCOVERY_MISSIONS.length)}
+            onReplay={() => {
+              setMissionIndex(0);
+              setCompletedMissions([]);
+            }}
             onClose={() => setMissionOpen(false)}
           />
         )}

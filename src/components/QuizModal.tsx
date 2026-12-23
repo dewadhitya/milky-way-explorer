@@ -13,7 +13,7 @@ interface QuizModalProps {
 const OPTION_STYLES = [
   { shape: '▲', base: 'bg-rose-700 [--edge:#4c0519]' },
   { shape: '◆', base: 'bg-sky-700 [--edge:#082f49]' },
-  { shape: '●', base: 'bg-amber-700 [--edge:#451a03]' },
+  { shape: '●', base: 'bg-amber-800 [--edge:#451a03]' },
   { shape: '■', base: 'bg-emerald-700 [--edge:#022c22]' },
 ];
 
@@ -86,7 +86,7 @@ export function QuizModal({ onClose, onJumpToObject }: QuizModalProps) {
           <button
             type="button"
             onClick={handleRestart}
-            className="btn-chunky [--edge:#9d174d] inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-base font-extrabold bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white cursor-pointer"
+            className="btn-chunky [--edge:#831843] inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-base font-extrabold bg-gradient-to-r from-pink-700 to-fuchsia-700 text-white cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
             Main Lagi
@@ -189,7 +189,7 @@ export function QuizModal({ onClose, onJumpToObject }: QuizModalProps) {
             <button
               type="button"
               onClick={handleNext}
-              className="btn-chunky [--edge:#9d174d] px-5 py-2 rounded-2xl text-sm font-extrabold bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white cursor-pointer"
+              className="btn-chunky [--edge:#831843] px-5 py-2 rounded-2xl text-sm font-extrabold bg-gradient-to-r from-pink-700 to-fuchsia-700 text-white cursor-pointer"
             >
               {qIdx < total - 1 ? 'Soal Berikutnya →' : 'Lihat Hasil 🏁'}
             </button>
