@@ -1,4 +1,4 @@
-import { Lightbulb, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { ASTRONOMY_DATA } from '../data/astronomyData';
 import type { BodyId } from '../types/astronomy';
 
@@ -9,6 +9,13 @@ interface LearningPanelProps {
   onSelectObject: (id: BodyId, moonId?: string) => void;
   onSelectMoon: (moonId: string) => void;
 }
+
+const STAT_ACCENTS = [
+  'from-sky-500/25 border-sky-400/40 text-sky-200',
+  'from-violet-500/25 border-violet-400/40 text-violet-200',
+  'from-amber-500/25 border-amber-400/40 text-amber-200',
+  'from-emerald-500/25 border-emerald-400/40 text-emerald-200',
+];
 
 export function LearningPanel({
   selectedTopicId,
@@ -21,78 +28,99 @@ export function LearningPanel({
   const activeMoon =
     data.moons.find((m) => m.id === selectedMoonId) ?? (data.moons.length > 0 ? data.moons[0] : null);
 
+  let zoomCta: { label: string; onClick: () => void } | null = null;
+  if (selectedTopicId === 'bimasakti') {
+    zoomCta = {
+      label: 'Terbang ke Tata Surya (Lengan Orion)',
+      onClick: () => onSelectObject('tatasurya'),
+    };
+  } else if (selectedTopicId === 'tatasurya') {
+    zoomCta = {
+      label: 'Terbang ke Bumi & Bulannya',
+      onClick: () => onSelectObject('bumi', 'bulan'),
+    };
+  } else if (scaleStage < 3) {
+    zoomCta = {
+      label: `Terbang ke ${data.name} & Bulannya`,
+      onClick: () => onSelectObject(selectedTopicId),
+    };
+  }
+
   return (
-    <aside className="rounded-2xl bg-slate-900/85 border border-slate-800 p-4 space-y-4 shadow-xl">
-      {/* Header */}
-      <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-800">
-        <div className="min-w-0">
-          <span className="inline-block text-xs font-semibold text-sky-400 uppercase tracking-wider">
-            {data.category}
-          </span>
-          <h2 className="text-xl font-bold text-white mt-0.5">{data.name}</h2>
-          <p className="text-xs text-slate-400 mt-0.5">{data.subtitle}</p>
-        </div>
+    <aside className="space-card p-4 space-y-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
+      {/* Hero Header */}
+      <div
+        key={data.id}
+        style={{
+          background: `linear-gradient(135deg, ${data.color}45, ${data.color}10 55%, transparent)`,
+          borderColor: `${data.color}66`,
+        }}
+        className="relative rounded-3xl border-2 p-4 overflow-hidden animate-pop-in"
+      >
         <div
-          style={{ borderColor: `${data.color}66` }}
-          className="w-11 h-11 rounded-2xl bg-slate-950 border flex items-center justify-center text-xl shrink-0"
-        >
-          {data.icon}
+          aria-hidden
+          style={{ backgroundColor: data.color }}
+          className="absolute -right-10 -top-10 w-36 h-36 rounded-full opacity-25 blur-2xl"
+        />
+        <div className="relative flex items-center gap-3">
+          <div
+            style={{ boxShadow: `0 0 28px ${data.color}88`, borderColor: `${data.color}aa` }}
+            className="w-16 h-16 rounded-full bg-[#0b0a24]/70 border-2 flex items-center justify-center text-4xl shrink-0"
+          >
+            <span className="animate-float inline-block">{data.icon}</span>
+          </div>
+          <div className="min-w-0">
+            <span
+              style={{ color: data.color }}
+              className="inline-block px-2 py-0.5 rounded-full bg-[#0b0a24]/60 text-[11px] font-extrabold uppercase tracking-wider"
+            >
+              {data.category}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight mt-1">
+              {data.name}
+            </h2>
+            <p className="text-sm text-white/75 font-semibold leading-snug">{data.subtitle}</p>
+          </div>
         </div>
       </div>
 
       {/* Contextual Zoom CTA */}
-      {selectedTopicId === 'bimasakti' && (
+      {zoomCta && (
         <button
           type="button"
-          onClick={() => onSelectObject('tatasurya')}
-          className="w-full py-2.5 px-3.5 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition flex items-center justify-center gap-2 cursor-pointer"
+          onClick={zoomCta.onClick}
+          className="btn-chunky [--edge:#312e81] w-full py-3 px-4 rounded-2xl text-sm sm:text-base font-extrabold bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-700 text-white flex items-center justify-center gap-2 cursor-pointer"
         >
-          <Search className="w-4 h-4" />
-          <span>Perbesar ke Sistem Tata Surya (Lengan Orion)</span>
-        </button>
-      )}
-      {selectedTopicId === 'tatasurya' && (
-        <button
-          type="button"
-          onClick={() => onSelectObject('bumi', 'bulan')}
-          className="w-full py-2.5 px-3.5 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <Search className="w-4 h-4" />
-          <span>Perbesar ke Bumi &amp; Satelit Alaminya</span>
-        </button>
-      )}
-      {selectedTopicId !== 'bimasakti' && selectedTopicId !== 'tatasurya' && scaleStage < 3 && (
-        <button
-          type="button"
-          onClick={() => onSelectObject(selectedTopicId)}
-          className="w-full py-2.5 px-3.5 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <Search className="w-4 h-4" />
-          <span>Perbesar ke {data.name} &amp; Bulannya</span>
+          <Search className="w-5 h-5" />
+          <span>{zoomCta.label}</span>
         </button>
       )}
 
       {/* Main Description */}
-      <p className="text-xs sm:text-sm leading-relaxed text-slate-200">{data.desc}</p>
+      <p className="text-sm sm:text-[15px] leading-relaxed text-white/90">{data.desc}</p>
 
       {/* Physical Metrics 2x2 Grid */}
       <div className="grid grid-cols-2 gap-2">
-        {data.stats.map((st) => (
+        {data.stats.map((st, i) => (
           <div
             key={st.label}
-            className="p-2.5 rounded-xl bg-slate-950/85 border border-slate-800/90"
+            className={`p-3 rounded-2xl bg-gradient-to-br to-transparent border ${STAT_ACCENTS[i % STAT_ACCENTS.length]}`}
           >
-            <div className="text-xs text-slate-400">{st.label}</div>
-            <div className="text-xs sm:text-sm font-bold text-slate-100 mt-0.5">{st.value}</div>
+            <div className="text-[11px] font-extrabold uppercase tracking-wide opacity-90">
+              {st.label}
+            </div>
+            <div className="font-display text-base sm:text-lg font-semibold text-white mt-0.5 leading-tight">
+              {st.value}
+            </div>
           </div>
         ))}
       </div>
 
       {/* Natural Satellites / Sub-Structures Explorer */}
-      <div className="space-y-2.5 pt-2.5 border-t border-slate-800">
+      <section className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-xs font-bold text-slate-100">{data.satHeading}</h3>
-          <span className="px-2.5 py-0.5 rounded-full text-xs bg-slate-950 border border-slate-800 text-slate-300">
+          <h3 className="text-base font-semibold text-white">🛰️ {data.satHeading}</h3>
+          <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white/10 border border-white/15 text-white/85 text-right">
             {data.satTotal}
           </span>
         </div>
@@ -106,6 +134,7 @@ export function LearningPanel({
                   <button
                     key={m.id}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => {
                       if (m.id === 'orion') {
                         onSelectObject('tatasurya');
@@ -113,46 +142,60 @@ export function LearningPanel({
                       }
                       onSelectMoon(m.id);
                     }}
-                    className={`px-2.5 py-1.5 rounded-xl text-xs transition cursor-pointer border ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold transition cursor-pointer border-2 ${
                       isSelected
-                        ? 'bg-sky-500 text-slate-950 font-bold border-sky-400'
-                        : 'bg-slate-950 text-slate-200 border-slate-800 hover:border-slate-600 font-medium'
+                        ? 'bg-white text-[#1a1440] border-white shadow-md shadow-white/20'
+                        : 'bg-white/5 text-white/85 border-white/15 hover:border-white/40'
                     }`}
                   >
-                    {m.orbitDist ? `🛰️ ${m.name}` : m.name}
+                    {m.color && (
+                      <span
+                        aria-hidden
+                        style={{ backgroundColor: m.color }}
+                        className="w-2.5 h-2.5 rounded-full shrink-0"
+                      />
+                    )}
+                    {m.name}
                   </button>
                 );
               })}
             </div>
 
             {activeMoon && (
-              <div className="p-3 rounded-xl bg-slate-950/90 border border-sky-500/50 space-y-1.5">
+              <div
+                key={activeMoon.id}
+                className="p-3.5 rounded-2xl bg-[#0b0a24]/70 border-2 border-sky-400/40 space-y-1.5 animate-pop-in"
+              >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-xs font-bold text-sky-300">{activeMoon.name}</span>
-                  <span className="text-xs font-mono text-slate-400">{activeMoon.meta}</span>
+                  <span className="font-display text-base font-semibold text-sky-200">
+                    {activeMoon.name}
+                  </span>
+                  <span className="text-xs font-bold text-white/60">{activeMoon.meta}</span>
                 </div>
-                <p className="text-xs leading-relaxed text-slate-200">{activeMoon.fact}</p>
+                <p className="text-sm leading-relaxed text-white/85">{activeMoon.fact}</p>
               </div>
             )}
           </>
         ) : (
-          <div className="p-3 rounded-xl bg-slate-950/90 border border-amber-500/35 space-y-1">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-amber-300">Tidak Memiliki Satelit Alami</span>
-              <span className="font-mono text-slate-400">0 Bulan</span>
+          <div className="p-3.5 rounded-2xl bg-amber-500/10 border-2 border-amber-400/35 space-y-1">
+            <div className="flex items-center justify-between text-sm">
+              <span className="font-extrabold text-amber-300">🚫 Tidak Punya Satelit Alami</span>
+              <span className="font-bold text-white/60">0 Bulan</span>
             </div>
-            <p className="text-xs leading-relaxed text-slate-300">{data.noMoonReason}</p>
+            <p className="text-sm leading-relaxed text-white/80">{data.noMoonReason}</p>
           </div>
         )}
-      </div>
+      </section>
 
       {/* Did You Know Callout */}
-      <div className="p-3 rounded-xl bg-sky-950/30 border border-sky-500/25 space-y-1">
-        <div className="flex items-center gap-1.5 text-xs font-bold text-sky-300">
-          <Lightbulb className="w-3.5 h-3.5" />
+      <div className="relative p-4 rounded-2xl bg-gradient-to-br from-yellow-300 to-amber-400 text-amber-950 -rotate-1 shadow-lg shadow-amber-500/20">
+        <div className="flex items-center gap-2 font-display text-lg font-bold">
+          <span aria-hidden className="text-2xl">
+            💡
+          </span>
           <span>Tahukah Kamu?</span>
         </div>
-        <p className="text-xs leading-relaxed text-slate-300">{data.funFact}</p>
+        <p className="text-sm font-semibold leading-relaxed mt-1">{data.funFact}</p>
       </div>
     </aside>
   );

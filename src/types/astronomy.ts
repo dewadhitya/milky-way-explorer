@@ -91,3 +91,10 @@ export interface DiscoveryMission {
   targetId: BodyId;
   moonId?: string;
 }
+
+export interface ExplorerRank {
+  /** Minimum number of discovered objects required to reach this rank */
+  min: number;
+  title: string;
+  icon: string;
+}

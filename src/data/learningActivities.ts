@@ -1,4 +1,19 @@
-import type { DiscoveryMission, QuizQuestion } from '../types/astronomy';
+import type { DiscoveryMission, ExplorerRank, QuizQuestion } from '../types/astronomy';
+
+export const EXPLORER_RANKS: ExplorerRank[] = [
+  { min: 0, title: 'Kadet Antariksa', icon: '🧑‍🚀' },
+  { min: 4, title: 'Astronot Muda', icon: '🚀' },
+  { min: 8, title: 'Kapten Galaksi', icon: '🛸' },
+  { min: 12, title: 'Komandan Bimasakti', icon: '👑' },
+];
+
+export function getExplorerRank(discoveredCount: number) {
+  let index = 0;
+  EXPLORER_RANKS.forEach((rank, i) => {
+    if (discoveredCount >= rank.min) index = i;
+  });
+  return { rank: EXPLORER_RANKS[index], next: EXPLORER_RANKS[index + 1] ?? null };
+}
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {

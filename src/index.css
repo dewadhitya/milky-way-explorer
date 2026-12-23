@@ -1,12 +1,195 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-shake: shake 0.45s ease-in-out;
+  --animate-slide-down: slide-down 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pulse-ring: pulse-ring 2s ease-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(-4deg);
+    }
+  }
+  @keyframes pop-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20%,
+    60% {
+      transform: translateX(-6px);
+    }
+    40%,
+    80% {
+      transform: translateX(6px);
+    }
+  }
+  @keyframes slide-down {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -16px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgba(232, 121, 249, 0.55);
+    }
+    100% {
+      box-shadow: 0 0 0 12px rgba(232, 121, 249, 0);
+    }
+  }
+}
+
 @layer base {
   html,
   body,
   #root {
-    height: 100%;
+    min-height: 100%;
     margin: 0;
     padding: 0;
+  }
+
+  body {
+    background-color: #0b0a24;
+    background-image:
+      radial-gradient(ellipse 60% 45% at 10% 5%, rgba(139, 92, 246, 0.3), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 92% 15%, rgba(236, 72, 153, 0.2), transparent 70%),
+      radial-gradient(ellipse 70% 50% at 50% 105%, rgba(14, 165, 233, 0.22), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  /* Fixed decorative star layers behind the app */
+  .starfield,
+  .starfield::after {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-repeat: repeat;
+  }
+  .starfield {
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+      radial-gradient(1px 1px at 120px 80px, #c4b5fd, transparent),
+      radial-gradient(1.5px 1.5px at 200px 160px, #fff, transparent),
+      radial-gradient(1px 1px at 60px 210px, #bae6fd, transparent),
+      radial-gradient(1px 1px at 260px 40px, #fff, transparent);
+    background-size: 300px 260px;
+    opacity: 0.55;
+  }
+  .starfield::after {
+    content: "";
+    background-image:
+      radial-gradient(2px 2px at 80px 120px, #fde68a, transparent),
+      radial-gradient(1.5px 1.5px at 330px 60px, #fff, transparent),
+      radial-gradient(2px 2px at 240px 300px, #f9a8d4, transparent);
+    background-size: 420px 380px;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  .space-card {
+    background: linear-gradient(180deg, rgba(37, 31, 92, 0.72), rgba(15, 18, 48, 0.82));
+    border: 1px solid rgba(165, 180, 252, 0.18);
+    border-radius: 1.5rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Tactile "game" button with a solid bottom edge; set --edge for the edge color */
+  .btn-chunky {
+    --edge: rgba(0, 0, 0, 0.45);
+    box-shadow: 0 4px 0 0 var(--edge);
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease,
+      filter 0.15s ease;
+  }
+  .btn-chunky:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 0 var(--edge);
+  }
+  .btn-chunky:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 0 var(--edge);
+  }
+
+  .text-gradient-cosmic {
+    background: linear-gradient(90deg, #f0abfc, #a5b4fc 45%, #67e8f9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: -12px;
+    width: 8px;
+    height: 12px;
+    border-radius: 2px;
+    animation: confetti-fall 1.8s ease-in forwards;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(420px) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -19,9 +202,9 @@
   background: rgba(15, 23, 42, 0.4);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.45);
+  background: rgba(167, 139, 250, 0.45);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.7);
+  background: rgba(196, 181, 253, 0.75);
 }
