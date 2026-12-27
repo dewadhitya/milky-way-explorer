@@ -258,6 +258,16 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     moons: [],
     funFact:
       'Satu hari matahari penuh di Merkurius (dari matahari terbit hingga terbit berikutnya) berlangsung 176 hari Bumi—dua kali lebih lama daripada satu tahunnya sendiri (88 hari)!',
+    lessons: [
+      {
+        title: 'Resonansi 3:2',
+        body: 'Merkurius berotasi tiga kali setiap dua kali mengelilingi Matahari. Karena itu, satu hari matahari di Merkurius jauh lebih lama daripada satu tahunnya. Pola ini disebut resonansi spin-orbit 3:2.',
+      },
+      {
+        title: 'Kawah Caloris dan suhu ekstrem',
+        body: 'Cekungan Caloris adalah salah satu kawah tumbukan terbesar di Merkurius, lebarnya sekitar 1.550 km. Tanpa atmosfer tebal, sisi siang bisa mencapai sekitar 430 °C, sementara sisi malam bisa turun hingga sekitar -180 °C.',
+      },
+    ],
   },
 
   venus: {
@@ -288,6 +298,16 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     moons: [],
     funFact:
       'Venus berotasi secara retrograde (searah jarum jam dari kutub utara), kebalikan dari Bumi! Di Venus, Matahari terbit dari barat dan terbenam di timur.',
+    lessons: [
+      {
+        title: 'Efek rumah kaca tak terkendali',
+        body: 'Atmosfer Venus hampir seluruhnya karbon dioksida dan sangat tebal. Panas Matahari terperangkap, sehingga permukaan Venus lebih panas daripada Merkurius meskipun Venus lebih jauh dari Matahari.',
+      },
+      {
+        title: 'Awan asam dan tekanan tinggi',
+        body: 'Awan Venus mengandung tetes asam sulfat. Tekanan di permukaan sekitar 92 kali tekanan atmosfer Bumi, mirip tekanan di kedalaman laut sekitar 900 meter. Wahana yang mendarat di sana hanya bertahan sebentar.',
+      },
+    ],
   },
 
   bumi: {
@@ -358,6 +378,10 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         title: 'Pasang surut',
         body: 'Gravitasi Bulan menarik air laut sehingga terjadi pasang naik dan surut. Matahari juga ikut memengaruhi, meski lebih lemah. Saat Bulan dan Matahari sejajar, pasang menjadi lebih tinggi. Saat keduanya tegak lurus, pasang menjadi lebih rendah.',
       },
+      {
+        title: 'Wajah Bulan: maria dan sisi jauh',
+        body: 'Bagian gelap di Bulan disebut maria, yaitu dataran lava purba. Bagian terang adalah dataran tinggi yang lebih tua dan penuh kawah. Karena Bulan terkunci pasang surut, kita selalu melihat sisi yang sama. Sisi jauh baru terfoto oleh wahana antariksa.',
+      },
     ],
   },
 
@@ -412,6 +436,20 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     ],
     funFact:
       'Phobos perlahan mendekati Mars sekitar 1,8 meter setiap 100 tahun. Dalam ~50 juta tahun, gaya pasang surut Mars diperkirakan akan memecah Phobos menjadi cincin berbatu!',
+    lessons: [
+      {
+        title: 'Atmosfer tipis dan badai debu',
+        body: 'Atmosfer Mars sangat tipis dan sebagian besar karbon dioksida. Anginnya bisa mengangkat debu halus dan kadang menyelimuti seluruh planet dalam badai debu global.',
+      },
+      {
+        title: 'Jejak air purba',
+        body: 'Lembah kering, mineral yang terbentuk di air, dan es di kutub menunjukkan bahwa Mars dulu lebih basah. Kini air di permukaan hampir selalu berupa es, karena tekanan atmosfer terlalu rendah untuk air cair yang stabil.',
+      },
+      {
+        title: 'Olympus Mons dan Valles Marineris',
+        body: 'Olympus Mons adalah gunung berapi tertinggi di Tata Surya, sekitar 22 km. Valles Marineris adalah sistem ngarai raksasa yang membentang ribuan kilometer, jauh lebih panjang dan dalam daripada Grand Canyon.',
+      },
+    ],
   },
 
   ceres: {
@@ -522,6 +560,20 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     ],
     funFact:
       'Keempat satelit besar Jupiter (Io, Europa, Ganymede, Callisto) diamati oleh Galileo Galilei pada tahun 1610—bukti langsung pertama bahwa tidak semua benda langit mengorbit Bumi!',
+    lessons: [
+      {
+        title: 'Bintik Merah Besar',
+        body: 'Bintik Merah Besar adalah badai antisiklon raksasa di Jupiter. Ukurannya lebih besar dari Bumi dan sudah diamati selama berabad-abad, meskipun bentuk dan warnanya berubah dari waktu ke waktu.',
+      },
+      {
+        title: 'Magnetosfer raksasa',
+        body: 'Jupiter punya medan magnet terkuat di antara planet. Magnetosfernya sangat luas dan memerangkap partikel bermuatan, sehingga lingkungan di sekitar Jupiter berbahaya bagi wahana yang tidak terlindungi.',
+      },
+      {
+        title: 'Penjaga Tata Surya dalam',
+        body: 'Gravitasi Jupiter yang kuat dapat membelokkan sebagian komet dan asteroid. Peran ini tidak sempurna, tetapi membantu menjelaskan mengapa Jupiter sering disebut pelindung planet-planet dalam.',
+      },
+    ],
   },
 
   saturnus: {
@@ -599,9 +651,47 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         meta: 'Ø 5.150 km • 15,95 hari',
         fact: 'Satelit terbesar kedua di Tata Surya dan SATU-SATUNYA bulan yang memiliki atmosfer padat (kabut oranye kaya nitrogen) serta sungai, danau, dan hujan metana cair!',
       },
+      {
+        id: 'dione',
+        name: 'Dione',
+        orbitDist: 4.85,
+        size: 0.26,
+        speed: 0.78,
+        incl: -0.04,
+        color: '#e2e8f0',
+        diameterKm: 1123,
+        meta: 'Ø 1.123 km • 2,74 hari',
+        fact: 'Bulan es Saturnus dengan tebing terang di sisi belakang orbitnya. Tebing itu terbentuk dari es yang tersingkap di sepanjang retakan kerak.',
+      },
+      {
+        id: 'iapetus',
+        name: 'Iapetus',
+        orbitDist: 5.45,
+        size: 0.28,
+        speed: 0.55,
+        incl: 0.18,
+        color: '#a8a29e',
+        diameterKm: 1469,
+        meta: 'Ø 1.469 km • 79,3 hari',
+        fact: 'Satu sisinya gelap seperti aspal, sisi lainnya terang seperti es. Iapetus juga punya punggung pegunungan di ekuator yang membuatnya tampak seperti kenari.',
+      },
     ],
     funFact:
       'Saturnus adalah satu-satunya planet yang massa jenis rata-ratanya (0,687 g/cm³) lebih ringan daripada air! Meski cincin utamanya membentang 282.000 km, tebalnya rata-rata hanya ~10–30 meter.',
+    lessons: [
+      {
+        title: 'Divisi Cassini',
+        body: 'Cincin Saturnus tidak utuh. Ada celah gelap bernama Divisi Cassini di antara cincin A dan B, sebagian besar karena resonansi gravitasi dengan bulan Mimas.',
+      },
+      {
+        title: 'Heksagon di kutub utara',
+        body: 'Di kutub utara Saturnus ada pola awan berbentuk heksagon yang stabil. Setiap sisinya lebih panjang daripada diameter Bumi. Pola ini terbentuk dari arus jet atmosfer yang berputar cepat.',
+      },
+      {
+        title: 'Cincin yang sangat tipis',
+        body: 'Cincin utama Saturnus membentang ratusan ribu kilometer, tetapi tebal rata-ratanya hanya sekitar 10 sampai 30 meter. Jika Saturnus sebesar lapangan sepak bola, cincinnya lebih tipis daripada selembar kertas.',
+      },
+    ],
   },
 
   uranus: {
@@ -692,6 +782,16 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     ],
     funFact:
       'Akibat kemiringan ekstrem 97,8° dan kala revolusi 84 tahun, masing-masing kutub Uranus mengalami 42 tahun siang hari tanpa henti diikuti 42 tahun malam musim dingin!',
+    lessons: [
+      {
+        title: 'Raksasa es, bukan raksasa gas',
+        body: 'Uranus dan Neptunus disebut raksasa es karena bagian dalamnya kaya air, amonia, dan metana dalam wujud fluida padat. Jupiter dan Saturnus lebih didominasi hidrogen dan helium.',
+      },
+      {
+        title: 'Cincin redup Uranus',
+        body: 'Uranus juga punya cincin, tetapi jauh lebih gelap dan sempit daripada cincin Saturnus. Cincin itu baru ditemukan pada 1977 saat Uranus melintas di depan sebuah bintang.',
+      },
+    ],
   },
 
   neptunus: {
@@ -757,6 +857,16 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     ],
     funFact:
       'Sejak ditemukan pada tahun 1846, Neptunus baru menuntaskan tepat SATU putaran penuh mengelilingi Matahari pada tahun 2011 (164,8 tahun kemudian)!',
+    lessons: [
+      {
+        title: 'Angin terkencang di Tata Surya',
+        body: 'Meskipun jauh dari Matahari dan menerima sedikit energi, Neptunus punya angin hingga sekitar 2.100 km/jam. Badai gelapnya bisa muncul dan hilang dalam beberapa tahun.',
+      },
+      {
+        title: 'Ditemukan lewat hitungan',
+        body: 'Orbit Uranus sedikit menyimpang dari prediksi. Astronom menghitung bahwa ada planet lain yang menariknya. Neptunus ditemukan pada 1846 di dekat posisi hasil hitungan itu.',
+      },
+    ],
   },
 
   pluto: {
@@ -820,9 +930,39 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         meta: 'Ø ~51 km • 38,2 hari',
         fact: 'Satelit terluar Pluto yang dilapisi es air kristalin bersih sehingga memantulkan cahaya dengan sangat terang.',
       },
+      {
+        id: 'kerberos',
+        name: 'Kerberos',
+        orbitDist: 3.45,
+        size: 0.16,
+        speed: 0.82,
+        incl: -0.04,
+        color: '#cbd5e1',
+        diameterKm: 19,
+        meta: 'Ø ~19 km • 32,2 hari',
+        fact: 'Bulan kecil Pluto yang ditemukan pada 2011. Bentuknya tidak beraturan dan permukaannya tampak cukup terang.',
+      },
+      {
+        id: 'styx',
+        name: 'Styx',
+        orbitDist: 2.7,
+        size: 0.15,
+        speed: 1.15,
+        incl: 0.05,
+        color: '#e2e8f0',
+        diameterKm: 16,
+        meta: 'Ø ~16 km • 20,2 hari',
+        fact: 'Bulan terkecil Pluto yang diketahui, ditemukan pada 2012. Orbitnya berada di antara Charon dan Nix.',
+      },
     ],
     funFact:
       'Tiga syarat Planet menurut IAU (2006): (1) mengorbit Matahari, (2) cukup masif hingga berbentuk bulat, dan (3) telah membersihkan lingkungan sekitar orbitnya. Pluto belum memenuhi syarat ketiga!',
+    lessons: [
+      {
+        title: 'Atmosfer dan musim Pluto',
+        body: 'Pluto punya atmosfer nitrogen yang sangat tipis. Saat Pluto menjauh dari Matahari, sebagian atmosfer itu bisa membeku dan jatuh sebagai es. Saat mendekat, es itu menyublim lagi.',
+      },
+    ],
   },
 };
 
