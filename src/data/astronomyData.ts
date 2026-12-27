@@ -294,7 +294,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Mengapa ada musim?',
-        body: 'Musim terjadi karena sumbu Bumi miring sekitar 23,4°, bukan karena Bumi kadang lebih dekat ke Matahari. Saat belahan Bumi condong ke Matahari, siang lebih lama dan Matahari lebih tinggi di langit, sehingga cuaca lebih hangat. Indonesia dekat khatulistiwa, jadi perubahan musimnya lebih terasa sebagai musim hujan dan kemarau.',
+        body: 'Musim terjadi karena sumbu Bumi miring sekitar 23,4°, bukan karena Bumi kadang lebih dekat ke Matahari. Saat belahan Bumi condong ke Matahari, siang lebih lama dan Matahari lebih tinggi di langit, sehingga cuaca lebih hangat. Karena Indonesia dekat khatulistiwa, suhu sepanjang tahun relatif stabil, sementara pergantian musim hujan dan kemarau lebih dipengaruhi oleh angin muson.',
       },
       {
         title: 'Gerhana Matahari dan gerhana Bulan',
@@ -302,7 +302,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Mengapa bentuk Bulan berubah?',
-        body: 'Bulan tidak memancarkan cahaya sendiri; kita melihat bagian yang disinari Matahari. Saat Bulan mengelilingi Bumi, bagian yang terang itu berubah: bulan baru, sabit, perbani, lalu purnama. Fase Bulan berulang kira-kira setiap 29,5 hari.',
+        body: 'Bulan tidak memancarkan cahaya sendiri; kita melihat bagian yang disinari Matahari. Saat Bulan mengelilingi Bumi, bagian yang terang itu berubah: bulan baru, sabit, perbani, lalu purnama. Fase Bulan berulang kira-kira setiap 29,5 hari—lebih lama dari 27,3 hari karena selama Bulan mengorbit, Bumi juga bergerak mengelilingi Matahari.',
       },
     ],
   },
