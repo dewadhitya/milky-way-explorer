@@ -97,6 +97,14 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         title: 'Observatorium Bosscha',
         body: 'Observatorium Bosscha di Lembang, Jawa Barat, adalah observatorium astronomi tertua di Indonesia. Dari sana, astronom dan pelajar mengamati bintang, planet, dan gerhana. Bosscha menjadi salah satu pusat penting pendidikan astronomi di Indonesia.',
       },
+      {
+        title: 'Rasi bintang dari Indonesia',
+        body: 'Dari Indonesia, banyak rasi mudah dikenali sepanjang tahun. Orion tampak jelas pada malam Desember hingga Maret, Crux (Salib Selatan) mudah dilihat sekitar April hingga Juni untuk menunjukkan arah selatan, dan Scorpius (Kalajengking) melintas terang sekitar Juni hingga Agustus.',
+      },
+      {
+        title: 'Langit untuk musim dan pelayaran',
+        body: 'Masyarakat di Nusantara sejak lama membaca langit. Di Jawa, kemunculan Bintang Waluku (sabuk Orion) dipakai sebagai penanda awal musim tanam, sementara pelaut tradisional memakai rasi Gubuk Penceng (Crux) untuk menjaga arah selatan di laut.',
+      },
     ],
   },
 
@@ -397,14 +405,6 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       {
         title: 'Misi Apollo',
         body: 'Program Apollo membawa manusia ke Bulan. Pada 1969, Apollo 11 mendarat dan Neil Armstrong serta Buzz Aldrin berjalan di permukaan Bulan. Sampel batuan yang dibawa pulang membantu ilmuwan memahami usia dan asal-usul Bulan.',
-      },
-      {
-        title: 'Rasi bintang dari Indonesia',
-        body: 'Dari Indonesia, banyak rasi mudah dikenali. Orion tampak jelas pada malam Desember hingga Maret. Scorpius, atau Kalajengking, mudah dicari di langit selatan. Crux, atau Salib Selatan, membantu menunjukkan arah selatan.',
-      },
-      {
-        title: 'Langit untuk musim dan pelayaran',
-        body: 'Masyarakat di Nusantara sejak lama membaca langit. Kemunculan rasi tertentu dipakai sebagai tanda musim tanam, sementara bintang dan rasi membantu pelaut menjaga arah di laut. Pengetahuan ini menghubungkan astronomi dengan kehidupan sehari-hari.',
       },
     ],
   },
