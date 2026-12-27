@@ -168,7 +168,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Voyager 1 dan Voyager 2',
-        body: 'Diluncurkan pada 1977, kedua wahana Voyager menjelajahi planet raksasa. Voyager 2 adalah satu-satunya wahana yang pernah mengunjungi Uranus dan Neptunus. Keduanya kini menjadi benda buatan manusia terjauh dari Bumi.',
+        body: 'Diluncurkan pada 1977, kedua wahana Voyager memanfaatkan ketapel gravitasi untuk mengunjungi planet-planet raksasa. Voyager 2 adalah satu-satunya wahana yang pernah terbang dekat Uranus dan Neptunus. Keduanya juga membawa Piringan Emas berisi salam dan suara dari Bumi.',
       },
     ],
   },
@@ -459,7 +459,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Penjelajah Perseverance',
-        body: 'Wahana Perseverance mendarat di Kawah Jezero pada 2021. Ia mencari jejak kehidupan purba, mengumpulkan sampel batuan, dan membawa helikopter kecil bernama Ingenuity yang menjadi pesawat pertama yang terbang di planet lain.',
+        body: 'Wahana Perseverance mendarat di Kawah Jezero pada 2021. Ia mencari jejak kehidupan purba, mengumpulkan sampel batuan, dan membawa helikopter kecil bernama Ingenuity yang menjadi helikopter pertama yang terbang di planet lain.',
       },
     ],
   },
@@ -586,8 +586,8 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         body: 'Gravitasi Jupiter yang kuat dapat membelokkan sebagian komet dan asteroid. Peran ini tidak sempurna, tetapi membantu menjelaskan mengapa Jupiter sering disebut pelindung planet-planet dalam.',
       },
       {
-        title: 'Galileo dan wahana Juno',
-        body: 'Pada 1610, Galileo Galilei melihat empat bulan besar Jupiter dengan teleskop. Itu menjadi bukti bahwa tidak semua benda langit mengelilingi Bumi. Berabad-abad kemudian, wahana Juno mengorbit Jupiter untuk mempelajari atmosfer, medan magnet, dan bagian dalamnya.',
+        title: 'Wahana Juno',
+        body: 'Sejak 2016, wahana Juno mengorbit kutub Jupiter untuk mengintip di balik awan tebalnya. Juno memetakan medan magnet, aurora raksasa, badai di kutub, serta struktur inti Jupiter yang sebelumnya sulit diamati dari Bumi.',
       },
     ],
   },
