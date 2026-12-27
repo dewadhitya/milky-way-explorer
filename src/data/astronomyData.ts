@@ -200,6 +200,12 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         fact: 'Fotosfer adalah lapisan bercahaya Matahari tempat munculnya granulasi plasma dan bintik matahari (sunspots) akibat konsentrasi medan magnet.',
       },
       {
+        id: 'sun_inner',
+        name: 'Zona Radiasi & Konveksi',
+        meta: 'Lapisan Dalam',
+        fact: 'Di zona radiasi, energi merambat sangat lambat sebagai foton yang terus diserap dan dipancarkan ulang. Di zona konveksi, plasma panas naik dan plasma dingin turun, membawa energi ke permukaan.',
+      },
+      {
         id: 'sun_corona',
         name: 'Korona & Angin Surya',
         meta: 'Atmosfer Luar',
@@ -208,6 +214,20 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     ],
     funFact:
       'Setiap detik, inti Matahari memfusikan sekitar 600 juta ton hidrogen menjadi helium. Cahaya Matahari menempuh perjalanan 8 menit 20 detik untuk tiba di Bumi.',
+    lessons: [
+      {
+        title: 'Lapisan Matahari',
+        body: 'Dari dalam ke luar, Matahari punya inti tempat fusi terjadi, zona radiasi, zona konveksi, fotosfer yang kita lihat sebagai permukaan, kromosfer, lalu korona. Cahaya yang sampai ke Bumi terutama berasal dari fotosfer.',
+      },
+      {
+        title: 'Siklus matahari sekitar 11 tahun',
+        body: 'Jumlah bintik matahari naik dan turun kira-kira setiap 11 tahun. Saat aktivitas tinggi, lebih banyak suar surya dan lontaran massa korona. Partikel dari peristiwa itu dapat mengganggu satelit, radio, dan jaringan listrik di Bumi.',
+      },
+      {
+        title: 'Angin surya dan aurora',
+        body: 'Angin surya adalah aliran partikel bermuatan dari Matahari. Saat partikel itu masuk ke atmosfer dekat kutub Bumi, mereka menumbuk gas dan menghasilkan cahaya berwarna yang disebut aurora. Di utara disebut aurora borealis, di selatan aurora australis.',
+      },
+    ],
   },
 
   merkurius: {
@@ -325,6 +345,18 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       {
         title: 'Mengapa bentuk Bulan berubah?',
         body: 'Bulan tidak memancarkan cahaya sendiri; kita melihat bagian yang disinari Matahari. Saat Bulan mengelilingi Bumi, bagian yang terang itu berubah: bulan baru, sabit, perbani, lalu purnama. Fase Bulan berulang kira-kira setiap 29,5 hari.',
+      },
+      {
+        title: 'Magnetosfer Bumi',
+        body: 'Inti Bumi yang bergerak menghasilkan medan magnet. Medan itu membentuk magnetosfer, perisai yang membelokkan sebagian besar angin surya. Tanpa perisai ini, atmosfer dan kehidupan di permukaan akan jauh lebih mudah rusak oleh radiasi.',
+      },
+      {
+        title: 'Zona layak huni',
+        body: 'Bumi berada di zona layak huni Matahari: jaraknya pas sehingga air bisa bertahan sebagai cairan di permukaan. Venus terlalu panas, Mars terlalu dingin dan atmosfernya terlalu tipis. Air cair penting karena menjadi pelarut bagi kehidupan yang kita kenal.',
+      },
+      {
+        title: 'Pasang surut',
+        body: 'Gravitasi Bulan menarik air laut sehingga terjadi pasang naik dan surut. Matahari juga ikut memengaruhi, meski lebih lemah. Saat Bulan dan Matahari sejajar, pasang menjadi lebih tinggi. Saat keduanya tegak lurus, pasang menjadi lebih rendah.',
       },
     ],
   },
