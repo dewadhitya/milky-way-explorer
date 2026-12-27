@@ -180,9 +180,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     q: 'Observatorium astronomi tertua di Indonesia berada di...',
     options: [
       'Lembang, Jawa Barat',
-      'Sabuk Kuiper',
-      'Lengan Perseus',
-      'Kawah Caloris',
+      'Yogyakarta, DI Yogyakarta',
+      'Kupang, Nusa Tenggara Timur',
+      'Bogor, Jawa Barat',
     ],
     answer: 0,
     target: 'bimasakti',
@@ -243,7 +243,7 @@ export const DISCOVERY_MISSIONS: DiscoveryMission[] = [
   },
   {
     prompt:
-      'Di Bimasakti, klik Halo & Gugus Bola, yaitu selubung bintang tua di sekitar piringan galaksi!',
+      'Di Galaksi Bimasakti, temukan dan klik Halo & Gugus Bola—selubung bintang tua di sekitar piringan galaksi (bisa lewat label 3D atau panel samping)!',
     targetId: 'bimasakti',
     moonId: 'halo',
   },
