@@ -79,11 +79,11 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Kelompok Lokal',
-        body: 'Bimasakti tidak sendirian. Bersama Galaksi Andromeda, Awan Magellan Besar, Awan Magellan Kecil, dan puluhan galaksi katai, ia membentuk Kelompok Lokal. Andromeda adalah tetangga spiral terbesar kita, berjarak sekitar 2,5 juta tahun cahaya.',
+        body: 'Bimasakti tidak sendirian. Bersama Galaksi Andromeda, Galaksi Triangulum (M33), Awan Magellan Besar, Awan Magellan Kecil, dan puluhan galaksi katai, ia membentuk Kelompok Lokal. Andromeda adalah tetangga spiral terbesar kita, berjarak sekitar 2,5 juta tahun cahaya.',
       },
       {
         title: 'Tabrakan dengan Andromeda',
-        body: 'Andromeda sedang mendekati Bimasakti. Dalam sekitar 4 sampai 5 miliar tahun, kedua galaksi diperkirakan akan bergabung. Bintang-bintang hampir tidak saling bertabrakan karena jarak antarbintang sangat jauh, tetapi bentuk kedua galaksi akan berubah menjadi satu galaksi yang lebih besar.',
+        body: 'Andromeda sedang mendekati Bimasakti. Dulu tabrakan dalam 4–5 miliar tahun dianggap hampir pasti, tetapi penelitian tahun 2025 dengan data Hubble dan Gaia memperkirakan peluang keduanya bertabrakan dalam 10 miliar tahun hanya sekitar 50%. Jika keduanya bergabung, bintang-bintang hampir tidak saling bertabrakan karena jarak antarbintang sangat jauh, tetapi bentuk galaksi akan berubah menjadi satu galaksi yang lebih besar.',
       },
       {
         title: 'Bagaimana astronom memetakan galaksi dari dalam?',
