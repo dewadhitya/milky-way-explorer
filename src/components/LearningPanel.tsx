@@ -1,4 +1,5 @@
-import { Search } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { ChevronDown, Search } from 'lucide-react';
 import { ASTRONOMY_DATA } from '../data/astronomyData';
 import type { BodyId } from '../types/astronomy';
 
@@ -24,9 +25,14 @@ export function LearningPanel({
   onSelectObject,
   onSelectMoon,
 }: LearningPanelProps) {
+  const asideRef = useRef<HTMLElement>(null);
   const data = ASTRONOMY_DATA[selectedTopicId];
   const activeMoon =
     data.moons.find((m) => m.id === selectedMoonId) ?? (data.moons.length > 0 ? data.moons[0] : null);
+
+  useEffect(() => {
+    asideRef.current?.scrollTo({ top: 0 });
+  }, [selectedTopicId]);
 
   let zoomCta: { label: string; onClick: () => void } | null = null;
   if (selectedTopicId === 'bimasakti') {
@@ -47,7 +53,10 @@ export function LearningPanel({
   }
 
   return (
-    <aside className="space-card p-4 space-y-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
+    <aside
+      ref={asideRef}
+      className="space-card p-4 space-y-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto"
+    >
       {/* Hero Header */}
       <div
         key={data.id}
@@ -98,23 +107,6 @@ export function LearningPanel({
 
       {/* Main Description */}
       <p className="text-sm sm:text-[15px] leading-relaxed text-white/90">{data.desc}</p>
-
-      {data.lessons && data.lessons.length > 0 && (
-        <section className="space-y-2.5">
-          <h3 className="text-base font-semibold text-white">📚 Pelajari Lebih Lanjut</h3>
-          <div className="space-y-2">
-            {data.lessons.map((lesson) => (
-              <article
-                key={lesson.title}
-                className="p-3.5 rounded-2xl bg-white/5 border border-white/12 space-y-1"
-              >
-                <h4 className="text-sm font-extrabold text-amber-200">{lesson.title}</h4>
-                <p className="text-sm leading-relaxed text-white/85">{lesson.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Physical Metrics 2x2 Grid */}
       <div className="grid grid-cols-2 gap-2">
@@ -214,6 +206,35 @@ export function LearningPanel({
         </div>
         <p className="text-sm font-semibold leading-relaxed mt-1">{data.funFact}</p>
       </div>
+
+      {/* Collapsible Classroom Lessons */}
+      {data.lessons && data.lessons.length > 0 && (
+        <section className="space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-base font-semibold text-white">📚 Pelajari Lebih Lanjut</h3>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white/10 border border-white/15 text-white/80">
+              {data.lessons.length} Topik
+            </span>
+          </div>
+          <div className="space-y-2">
+            {data.lessons.map((lesson) => (
+              <details
+                key={`${data.id}-${lesson.title}`}
+                className="group rounded-2xl bg-white/5 border border-white/12 open:bg-white/[0.08] open:border-amber-300/35 transition-colors"
+              >
+                <summary className="flex items-center justify-between gap-2 p-3.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-extrabold text-amber-200">
+                  <span>{lesson.title}</span>
+                  <ChevronDown
+                    aria-hidden
+                    className="w-4 h-4 shrink-0 text-amber-200/80 transition-transform duration-200 group-open:rotate-180"
+                  />
+                </summary>
+                <p className="px-3.5 pb-3.5 text-sm leading-relaxed text-white/85">{lesson.body}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
     </aside>
   );
 }

@@ -79,11 +79,11 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Kelompok Lokal',
-        body: 'Bimasakti tidak sendirian. Bersama Galaksi Andromeda, Awan Magellan Besar, Awan Magellan Kecil, dan puluhan galaksi katai, ia membentuk Kelompok Lokal. Andromeda adalah tetangga spiral terbesar kita, berjarak sekitar 2,5 juta tahun cahaya.',
+        body: 'Bimasakti tidak sendirian. Bersama Galaksi Andromeda, Galaksi Triangulum (M33), Awan Magellan Besar, Awan Magellan Kecil, dan puluhan galaksi katai, ia membentuk Kelompok Lokal. Andromeda adalah tetangga spiral terbesar kita, berjarak sekitar 2,5 juta tahun cahaya.',
       },
       {
         title: 'Tabrakan dengan Andromeda',
-        body: 'Andromeda sedang mendekati Bimasakti. Dalam sekitar 4 sampai 5 miliar tahun, kedua galaksi diperkirakan akan bergabung. Bintang-bintang hampir tidak saling bertabrakan karena jarak antarbintang sangat jauh, tetapi bentuk kedua galaksi akan berubah menjadi satu galaksi yang lebih besar.',
+        body: 'Andromeda sedang mendekati Bimasakti. Dulu tabrakan dalam 4–5 miliar tahun dianggap hampir pasti, tetapi penelitian tahun 2025 dengan data Hubble dan Gaia memperkirakan peluang keduanya bertabrakan dalam 10 miliar tahun hanya sekitar 50%. Jika keduanya bergabung, bintang-bintang hampir tidak saling bertabrakan karena jarak antarbintang sangat jauh, tetapi bentuk galaksi akan berubah menjadi satu galaksi yang lebih besar.',
       },
       {
         title: 'Bagaimana astronom memetakan galaksi dari dalam?',
@@ -96,6 +96,14 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       {
         title: 'Observatorium Bosscha',
         body: 'Observatorium Bosscha di Lembang, Jawa Barat, adalah observatorium astronomi tertua di Indonesia. Dari sana, astronom dan pelajar mengamati bintang, planet, dan gerhana. Bosscha menjadi salah satu pusat penting pendidikan astronomi di Indonesia.',
+      },
+      {
+        title: 'Rasi bintang dari Indonesia',
+        body: 'Dari Indonesia, banyak rasi mudah dikenali sepanjang tahun. Orion tampak jelas pada malam Desember hingga Maret, Crux (Salib Selatan) mudah dilihat sekitar April hingga Juni untuk menunjukkan arah selatan, dan Scorpius (Kalajengking) melintas terang sekitar Juni hingga Agustus.',
+      },
+      {
+        title: 'Langit untuk musim dan pelayaran',
+        body: 'Masyarakat di Nusantara sejak lama membaca langit. Di Jawa, kemunculan Bintang Waluku (sabuk Orion) dipakai sebagai penanda awal musim tanam, sementara pelaut tradisional memakai rasi Gubuk Penceng (Crux) untuk menjaga arah selatan di laut.',
       },
     ],
   },
@@ -134,7 +142,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         id: 'sabuk_kuiper',
         name: 'Sabuk Kuiper & Awan Oort',
         meta: 'Di luar Neptunus',
-        fact: 'Sabuk Kuiper adalah cincin objek es di luar Neptunus, tempat Pluto, Eris, Haumea, dan Makemake. Awan Oort jauh lebih luas dan menjadi sumber sebagian besar komet berperiode panjang.',
+        fact: 'Sabuk Kuiper adalah cincin objek es di luar Neptunus, tempat Pluto, Haumea, dan Makemake; lebih jauh lagi ada piringan tersebar tempat Eris berada. Awan Oort yang jauh lebih luas diperkirakan menjadi sumber sebagian besar komet berperiode panjang.',
       },
       {
         id: 'zona_luar',
@@ -164,11 +172,11 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Planet katai lain',
-        body: 'Selain Pluto dan Ceres, IAU juga mengakui Eris, Haumea, dan Makemake sebagai planet katai. Eris bahkan sedikit lebih kecil dari Pluto tetapi lebih masif. Ketiganya mengorbit jauh di Sabuk Kuiper, di luar Neptunus.',
+        body: 'Selain Pluto dan Ceres, IAU juga mengakui Eris, Haumea, dan Makemake sebagai planet katai. Eris sedikit lebih kecil dari Pluto tetapi lebih masif. Haumea dan Makemake mengorbit di Sabuk Kuiper, sedangkan Eris berada di wilayah yang lebih jauh, disebut piringan tersebar (scattered disc).',
       },
       {
         title: 'Komet',
-        body: 'Komet adalah bongkahan es, debu, dan batuan. Saat mendekati Matahari, esnya menguap dan membentuk kepala serta ekor yang selalu menunjuk menjauhi Matahari. Komet Halley kembali kira-kira setiap 76 tahun. Komet berperiode panjang berasal dari Awan Oort yang sangat jauh.',
+        body: 'Komet adalah bongkahan es, debu, dan batuan. Saat mendekati Matahari, esnya menguap dan membentuk kepala serta ekor yang selalu menunjuk menjauhi Matahari. Komet Halley kembali kira-kira setiap 76 tahun. Komet berperiode panjang diperkirakan berasal dari Awan Oort yang sangat jauh.',
       },
       {
         title: 'Heliosfer',
@@ -176,7 +184,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Voyager 1 dan Voyager 2',
-        body: 'Diluncurkan pada 1977, kedua wahana Voyager menjelajahi planet raksasa. Voyager 2 adalah satu-satunya wahana yang pernah mengunjungi Uranus dan Neptunus. Keduanya kini menjadi benda buatan manusia terjauh dari Bumi.',
+        body: 'Diluncurkan pada 1977, kedua wahana Voyager memanfaatkan ketapel gravitasi untuk mengunjungi planet-planet raksasa. Voyager 2 adalah satu-satunya wahana yang pernah terbang dekat Uranus dan Neptunus. Keduanya juga membawa Piringan Emas berisi salam dan suara dari Bumi.',
       },
     ],
   },
@@ -206,16 +214,16 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     satTotal: 'Mengikat 8 Planet',
     moons: [
       {
-        id: 'sun_core',
-        name: 'Inti & Fotosfer',
-        meta: 'Permukaan Tampak',
-        fact: 'Fotosfer adalah lapisan bercahaya Matahari tempat munculnya granulasi plasma dan bintik matahari (sunspots) akibat konsentrasi medan magnet.',
+        id: 'sun_inner',
+        name: 'Inti, Zona Radiasi & Konveksi',
+        meta: 'Lapisan Dalam',
+        fact: 'Di inti, fusi nuklir mengubah hidrogen menjadi helium. Energi lalu merambat perlahan lewat zona radiasi, kemudian naik melalui aliran plasma panas di zona konveksi menuju permukaan.',
       },
       {
-        id: 'sun_inner',
-        name: 'Zona Radiasi & Konveksi',
-        meta: 'Lapisan Dalam',
-        fact: 'Di zona radiasi, energi merambat sangat lambat sebagai foton yang terus diserap dan dipancarkan ulang. Di zona konveksi, plasma panas naik dan plasma dingin turun, membawa energi ke permukaan.',
+        id: 'sun_core',
+        name: 'Fotosfer',
+        meta: 'Permukaan Tampak',
+        fact: 'Fotosfer adalah lapisan bercahaya Matahari yang kita lihat dari Bumi, tempat munculnya granulasi plasma dan bintik matahari (sunspots) akibat konsentrasi medan magnet.',
       },
       {
         id: 'sun_corona',
@@ -368,7 +376,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Mengapa ada musim?',
-        body: 'Musim terjadi karena sumbu Bumi miring sekitar 23,4°, bukan karena Bumi kadang lebih dekat ke Matahari. Saat belahan Bumi condong ke Matahari, siang lebih lama dan Matahari lebih tinggi di langit, sehingga cuaca lebih hangat. Indonesia dekat khatulistiwa, jadi perubahan musimnya lebih terasa sebagai musim hujan dan kemarau.',
+        body: 'Musim terjadi karena sumbu Bumi miring sekitar 23,4°, bukan karena Bumi kadang lebih dekat ke Matahari. Saat belahan Bumi condong ke Matahari, siang lebih lama dan Matahari lebih tinggi di langit, sehingga cuaca lebih hangat. Karena Indonesia dekat khatulistiwa, suhu sepanjang tahun relatif stabil, sementara pergantian musim hujan dan kemarau lebih dipengaruhi oleh angin muson.',
       },
       {
         title: 'Gerhana Matahari dan gerhana Bulan',
@@ -376,7 +384,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Mengapa bentuk Bulan berubah?',
-        body: 'Bulan tidak memancarkan cahaya sendiri; kita melihat bagian yang disinari Matahari. Saat Bulan mengelilingi Bumi, bagian yang terang itu berubah: bulan baru, sabit, perbani, lalu purnama. Fase Bulan berulang kira-kira setiap 29,5 hari.',
+        body: 'Bulan tidak memancarkan cahaya sendiri; kita melihat bagian yang disinari Matahari. Saat Bulan mengelilingi Bumi, bagian yang terang itu berubah: bulan baru, sabit, perbani, lalu purnama. Fase Bulan berulang kira-kira setiap 29,5 hari—lebih lama dari 27,3 hari karena selama Bulan mengorbit, Bumi juga bergerak mengelilingi Matahari.',
       },
       {
         title: 'Magnetosfer Bumi',
@@ -397,14 +405,6 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       {
         title: 'Misi Apollo',
         body: 'Program Apollo membawa manusia ke Bulan. Pada 1969, Apollo 11 mendarat dan Neil Armstrong serta Buzz Aldrin berjalan di permukaan Bulan. Sampel batuan yang dibawa pulang membantu ilmuwan memahami usia dan asal-usul Bulan.',
-      },
-      {
-        title: 'Rasi bintang dari Indonesia',
-        body: 'Dari Indonesia, banyak rasi mudah dikenali. Orion tampak jelas pada malam Desember hingga Maret. Scorpius, atau Kalajengking, mudah dicari di langit selatan. Crux, atau Salib Selatan, membantu menunjukkan arah selatan.',
-      },
-      {
-        title: 'Langit untuk musim dan pelayaran',
-        body: 'Masyarakat di Nusantara sejak lama membaca langit. Kemunculan rasi tertentu dipakai sebagai tanda musim tanam, sementara bintang dan rasi membantu pelaut menjaga arah di laut. Pengetahuan ini menghubungkan astronomi dengan kehidupan sehari-hari.',
       },
     ],
   },
@@ -475,7 +475,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Penjelajah Perseverance',
-        body: 'Wahana Perseverance mendarat di Kawah Jezero pada 2021. Ia mencari jejak kehidupan purba, mengumpulkan sampel batuan, dan membawa helikopter kecil bernama Ingenuity yang menjadi pesawat pertama yang terbang di planet lain.',
+        body: 'Wahana Perseverance mendarat di Kawah Jezero pada 2021. Ia mencari jejak kehidupan purba, mengumpulkan sampel batuan, dan membawa helikopter kecil bernama Ingenuity yang menjadi helikopter pertama yang terbang di planet lain.',
       },
     ],
   },
@@ -602,8 +602,8 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         body: 'Gravitasi Jupiter yang kuat dapat membelokkan sebagian komet dan asteroid. Peran ini tidak sempurna, tetapi membantu menjelaskan mengapa Jupiter sering disebut pelindung planet-planet dalam.',
       },
       {
-        title: 'Galileo dan wahana Juno',
-        body: 'Pada 1610, Galileo Galilei melihat empat bulan besar Jupiter dengan teleskop. Itu menjadi bukti bahwa tidak semua benda langit mengelilingi Bumi. Berabad-abad kemudian, wahana Juno mengorbit Jupiter untuk mempelajari atmosfer, medan magnet, dan bagian dalamnya.',
+        title: 'Wahana Juno',
+        body: 'Sejak 2016, wahana Juno mengorbit kutub Jupiter untuk mengintip di balik awan tebalnya. Juno memetakan medan magnet, aurora raksasa, badai di kutub, serta struktur inti Jupiter yang sebelumnya sulit diamati dari Bumi.',
       },
     ],
   },
@@ -659,11 +659,23 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         fact: 'Permukaan es paling putih dan reflektif di Tata Surya! Kutub selatannya menyemburkan geyser uap air & kristal es (cryovolcano) dari samudra bawah permukaan.',
       },
       {
+        id: 'dione',
+        name: 'Dione',
+        orbitDist: 3.45,
+        size: 0.26,
+        speed: 1.65,
+        incl: -0.04,
+        color: '#e2e8f0',
+        diameterKm: 1123,
+        meta: 'Ø 1.123 km • 2,74 hari',
+        fact: 'Bulan es Saturnus dengan tebing terang di sisi belakang orbitnya. Tebing itu terbentuk dari es yang tersingkap di sepanjang retakan kerak.',
+      },
+      {
         id: 'rhea',
         name: 'Rhea',
-        orbitDist: 3.65,
+        orbitDist: 3.85,
         size: 0.27,
-        speed: 1.4,
+        speed: 1.35,
         incl: 0.04,
         color: '#d1d5db',
         diameterKm: 1527,
@@ -673,7 +685,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       {
         id: 'titan',
         name: 'Titan',
-        orbitDist: 4.35,
+        orbitDist: 4.45,
         size: 0.37,
         speed: 0.92,
         incl: 0.06,
@@ -684,21 +696,9 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         fact: 'Satelit terbesar kedua di Tata Surya dan SATU-SATUNYA bulan yang memiliki atmosfer padat (kabut oranye kaya nitrogen) serta sungai, danau, dan hujan metana cair!',
       },
       {
-        id: 'dione',
-        name: 'Dione',
-        orbitDist: 4.85,
-        size: 0.26,
-        speed: 0.78,
-        incl: -0.04,
-        color: '#e2e8f0',
-        diameterKm: 1123,
-        meta: 'Ø 1.123 km • 2,74 hari',
-        fact: 'Bulan es Saturnus dengan tebing terang di sisi belakang orbitnya. Tebing itu terbentuk dari es yang tersingkap di sepanjang retakan kerak.',
-      },
-      {
         id: 'iapetus',
         name: 'Iapetus',
-        orbitDist: 5.45,
+        orbitDist: 5.35,
         size: 0.28,
         speed: 0.55,
         incl: 0.18,
@@ -931,7 +931,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       { label: 'Kala Revolusi', value: '248 Tahun Bumi' },
       { label: 'Satelit Alami', value: '5 (Charon, Nix, Hydra, dll.)' },
     ],
-    satHeading: 'Satelit Alami Utama (dari 5)',
+    satHeading: 'Satelit Alami (Klik untuk Detail)',
     satTotal: '5 Satelit Resmi',
     moons: [
       {
@@ -947,6 +947,18 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         fact: 'Berukuran lebih dari setengah diameter Pluto! Keduanya saling mengorbit pusat massa bersama di ruang terbuka di luar Pluto (sistem biner) dan saling mengunci wajah satu sama lain.',
       },
       {
+        id: 'styx',
+        name: 'Styx',
+        orbitDist: 2.7,
+        size: 0.15,
+        speed: 1.15,
+        incl: 0.05,
+        color: '#e2e8f0',
+        diameterKm: 16,
+        meta: 'Ø ~16 km • 20,2 hari',
+        fact: 'Bulan terkecil Pluto yang diketahui, ditemukan pada 2012. Orbitnya berada di antara Charon dan Nix.',
+      },
+      {
         id: 'nix',
         name: 'Nix',
         orbitDist: 3.1,
@@ -957,18 +969,6 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         diameterKm: 50,
         meta: 'Ø ~50 km • 24,8 hari',
         fact: 'Bulan kecil berbentuk lonjong yang berputar secara kacau (chaotic tumbling) akibat medan gravitasi ganda Pluto–Charon.',
-      },
-      {
-        id: 'hydra',
-        name: 'Hydra',
-        orbitDist: 3.85,
-        size: 0.2,
-        speed: 0.7,
-        incl: 0.06,
-        color: '#f1f5f9',
-        diameterKm: 51,
-        meta: 'Ø ~51 km • 38,2 hari',
-        fact: 'Satelit terluar Pluto yang dilapisi es air kristalin bersih sehingga memantulkan cahaya dengan sangat terang.',
       },
       {
         id: 'kerberos',
@@ -983,16 +983,16 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         fact: 'Bulan kecil Pluto yang ditemukan pada 2011. Bentuknya tidak beraturan dan permukaannya tampak cukup terang.',
       },
       {
-        id: 'styx',
-        name: 'Styx',
-        orbitDist: 2.7,
-        size: 0.15,
-        speed: 1.15,
-        incl: 0.05,
-        color: '#e2e8f0',
-        diameterKm: 16,
-        meta: 'Ø ~16 km • 20,2 hari',
-        fact: 'Bulan terkecil Pluto yang diketahui, ditemukan pada 2012. Orbitnya berada di antara Charon dan Nix.',
+        id: 'hydra',
+        name: 'Hydra',
+        orbitDist: 3.85,
+        size: 0.2,
+        speed: 0.7,
+        incl: 0.06,
+        color: '#f1f5f9',
+        diameterKm: 51,
+        meta: 'Ø ~51 km • 38,2 hari',
+        fact: 'Satelit terluar Pluto yang dilapisi es air kristalin bersih sehingga memantulkan cahaya dengan sangat terang.',
       },
     ],
     funFact:
