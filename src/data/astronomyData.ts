@@ -126,7 +126,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         id: 'sabuk_kuiper',
         name: 'Sabuk Kuiper & Awan Oort',
         meta: 'Di luar Neptunus',
-        fact: 'Sabuk Kuiper adalah cincin objek es di luar Neptunus, tempat Pluto, Eris, Haumea, dan Makemake. Awan Oort jauh lebih luas dan menjadi sumber sebagian besar komet berperiode panjang.',
+        fact: 'Sabuk Kuiper adalah cincin objek es di luar Neptunus, tempat Pluto, Haumea, dan Makemake; lebih jauh lagi ada piringan tersebar tempat Eris berada. Awan Oort yang jauh lebih luas diperkirakan menjadi sumber sebagian besar komet berperiode panjang.',
       },
       {
         id: 'zona_luar',
@@ -156,11 +156,11 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Planet katai lain',
-        body: 'Selain Pluto dan Ceres, IAU juga mengakui Eris, Haumea, dan Makemake sebagai planet katai. Eris bahkan sedikit lebih kecil dari Pluto tetapi lebih masif. Ketiganya mengorbit jauh di Sabuk Kuiper, di luar Neptunus.',
+        body: 'Selain Pluto dan Ceres, IAU juga mengakui Eris, Haumea, dan Makemake sebagai planet katai. Eris sedikit lebih kecil dari Pluto tetapi lebih masif. Haumea dan Makemake mengorbit di Sabuk Kuiper, sedangkan Eris berada di wilayah yang lebih jauh, disebut piringan tersebar (scattered disc).',
       },
       {
         title: 'Komet',
-        body: 'Komet adalah bongkahan es, debu, dan batuan. Saat mendekati Matahari, esnya menguap dan membentuk kepala serta ekor yang selalu menunjuk menjauhi Matahari. Komet Halley kembali kira-kira setiap 76 tahun. Komet berperiode panjang berasal dari Awan Oort yang sangat jauh.',
+        body: 'Komet adalah bongkahan es, debu, dan batuan. Saat mendekati Matahari, esnya menguap dan membentuk kepala serta ekor yang selalu menunjuk menjauhi Matahari. Komet Halley kembali kira-kira setiap 76 tahun. Komet berperiode panjang diperkirakan berasal dari Awan Oort yang sangat jauh.',
       },
       {
         title: 'Heliosfer',

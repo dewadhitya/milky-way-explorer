@@ -690,11 +690,22 @@ export class MilkyWayEngine {
     }
     const astGeo = new THREE.BufferGeometry();
     astGeo.setAttribute('position', new THREE.BufferAttribute(astPos, 3));
+    const astTex = createGlowSpriteTexture(
+      [
+        [0, 'rgba(226, 232, 240, 1)'],
+        [0.55, 'rgba(148, 163, 184, 0.9)'],
+        [1, 'rgba(148, 163, 184, 0)'],
+      ],
+      32,
+    );
     this.asteroidMat = new THREE.PointsMaterial({
-      color: '#94a3b8',
-      size: 0.28,
+      color: '#cbd5e1',
+      map: astTex,
+      size: 0.34,
       transparent: true,
       opacity: 0.7,
+      depthWrite: false,
+      alphaTest: 0.05,
     });
     const astBelt = new THREE.Points(astGeo, this.asteroidMat);
     astBelt.name = 'asteroidBelt';
@@ -800,6 +811,9 @@ export class MilkyWayEngine {
       this.sunBeaconSprite.scale.setScalar(165 * pulse);
       (this.sunBeaconSprite.material as THREE.SpriteMaterial).opacity = beaconFade;
     }
+
+    const beltFade = this.focusPlanetId === 'ceres' ? 1 - smoothstep(64, 78, this.zoom) * 0.72 : 1;
+    this.asteroidMat.opacity = 0.7 * beltFade;
 
     // =========================================================================
     // SEAMLESS 3-SCALE CAMERA TRAJECTORY
