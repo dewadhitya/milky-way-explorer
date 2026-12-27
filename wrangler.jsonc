@@ -12,5 +12,11 @@
       "enabled": true
     }
   },
-  "workers_dev": true
+  "routes": [
+    {
+      "pattern": "milky-way-explorer.dekom.dev",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": false
 }
