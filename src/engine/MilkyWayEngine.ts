@@ -273,7 +273,7 @@ export class MilkyWayEngine {
     const scuPt = spiral(barAngle, 0.19, 0.29, 2.85);
     this.perseusLocal.set(perPt.x * unit, 0, perPt.z * unit);
     this.scutumLocal.set(scuPt.x * unit, 0, scuPt.z * unit);
-    this.haloLocal.set(-0.62 * unit, 0.24 * unit, 0.55 * unit);
+    this.haloLocal.set(0.38 * unit, 0.3 * unit, -0.25 * unit);
 
     // 1. 12,500 GPU Stars (Bulge, Bar, 4 Spiral Arms, Orion Spur, Halo)
     const starPositions: number[] = [];
