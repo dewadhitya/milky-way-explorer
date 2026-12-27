@@ -166,6 +166,10 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         title: 'Heliosfer',
         body: 'Angin surya meniup gelembung raksasa di sekitar Tata Surya yang disebut heliosfer. Di tepinya, angin surya bertemu angin dari bintang lain. Wahana Voyager 1 dan Voyager 2 sudah melewati batas itu dan kini berada di ruang antarbintang.',
       },
+      {
+        title: 'Voyager 1 dan Voyager 2',
+        body: 'Diluncurkan pada 1977, kedua wahana Voyager memanfaatkan ketapel gravitasi untuk mengunjungi planet-planet raksasa. Voyager 2 adalah satu-satunya wahana yang pernah terbang dekat Uranus dan Neptunus. Keduanya juga membawa Piringan Emas berisi salam dan suara dari Bumi.',
+      },
     ],
   },
 
@@ -382,6 +386,10 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         title: 'Wajah Bulan: maria dan sisi jauh',
         body: 'Bagian gelap di Bulan disebut maria, yaitu dataran lava purba. Bagian terang adalah dataran tinggi yang lebih tua dan penuh kawah. Karena Bulan terkunci pasang surut, kita selalu melihat sisi yang sama. Sisi jauh baru terfoto oleh wahana antariksa.',
       },
+      {
+        title: 'Misi Apollo',
+        body: 'Program Apollo membawa manusia ke Bulan. Pada 1969, Apollo 11 mendarat dan Neil Armstrong serta Buzz Aldrin berjalan di permukaan Bulan. Sampel batuan yang dibawa pulang membantu ilmuwan memahami usia dan asal-usul Bulan.',
+      },
     ],
   },
 
@@ -448,6 +456,10 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       {
         title: 'Olympus Mons dan Valles Marineris',
         body: 'Olympus Mons adalah gunung berapi tertinggi di Tata Surya, sekitar 22 km. Valles Marineris adalah sistem ngarai raksasa yang membentang ribuan kilometer, jauh lebih panjang dan dalam daripada Grand Canyon.',
+      },
+      {
+        title: 'Penjelajah Perseverance',
+        body: 'Wahana Perseverance mendarat di Kawah Jezero pada 2021. Ia mencari jejak kehidupan purba, mengumpulkan sampel batuan, dan membawa helikopter kecil bernama Ingenuity yang menjadi helikopter pertama yang terbang di planet lain.',
       },
     ],
   },
@@ -573,6 +585,10 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         title: 'Penjaga Tata Surya dalam',
         body: 'Gravitasi Jupiter yang kuat dapat membelokkan sebagian komet dan asteroid. Peran ini tidak sempurna, tetapi membantu menjelaskan mengapa Jupiter sering disebut pelindung planet-planet dalam.',
       },
+      {
+        title: 'Wahana Juno',
+        body: 'Sejak 2016, wahana Juno mengorbit kutub Jupiter untuk mengintip di balik awan tebalnya. Juno memetakan medan magnet, aurora raksasa, badai di kutub, serta struktur inti Jupiter yang sebelumnya sulit diamati dari Bumi.',
+      },
     ],
   },
 
@@ -690,6 +706,10 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       {
         title: 'Cincin yang sangat tipis',
         body: 'Cincin utama Saturnus membentang ratusan ribu kilometer, tetapi tebal rata-ratanya hanya sekitar 10 sampai 30 meter. Jika Saturnus sebesar lapangan sepak bola, cincinnya lebih tipis daripada selembar kertas.',
+      },
+      {
+        title: 'Misi Cassini',
+        body: 'Wahana Cassini mengorbit Saturnus dari 2004 sampai 2017. Ia memotret cincin, menemukan geyser di Enceladus, dan melepas pendarat Huygens yang mendarat di Titan. Di akhir misinya, Cassini sengaja dijatuhkan ke atmosfer Saturnus.',
       },
     ],
   },
@@ -866,6 +886,10 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         title: 'Ditemukan lewat hitungan',
         body: 'Orbit Uranus sedikit menyimpang dari prediksi. Astronom menghitung bahwa ada planet lain yang menariknya. Neptunus ditemukan pada 1846 di dekat posisi hasil hitungan itu.',
       },
+      {
+        title: 'Kunjungan Voyager 2',
+        body: 'Voyager 2 terbang dekat Neptunus pada 1989. Wahana itu memotret Bintik Gelap Besar, mengukur angin kencang, dan mengamati Triton. Sampai sekarang, Voyager 2 masih menjadi satu-satunya wahana yang mengunjungi Neptunus.',
+      },
     ],
   },
 
@@ -961,6 +985,10 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       {
         title: 'Atmosfer dan musim Pluto',
         body: 'Pluto punya atmosfer nitrogen yang sangat tipis. Saat Pluto menjauh dari Matahari, sebagian atmosfer itu bisa membeku dan jatuh sebagai es. Saat mendekat, es itu menyublim lagi.',
+      },
+      {
+        title: 'New Horizons',
+        body: 'Pada 2015, wahana New Horizons terbang dekat Pluto dan Charon. Foto-fotonya menunjukkan dataran es berbentuk hati, pegunungan es air, dan kabut tipis di atmosfer Pluto. Setelah itu, wahana tersebut terus menjelajah Sabuk Kuiper.',
       },
     ],
   },
