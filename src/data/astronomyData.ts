@@ -120,7 +120,13 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         id: 'sabuk_asteroid',
         name: 'Sabuk Asteroid',
         meta: 'Antara Mars & Jupiter',
-        fact: 'Wilayah berisi jutaan batuan sisa pembentukan awal Tata Surya, termasuk planet katai Ceres.',
+        fact: 'Wilayah berisi jutaan batuan sisa pembentukan awal Tata Surya. Objek terbesarnya adalah planet katai Ceres, yang bisa dikunjungi dari daftar tujuan.',
+      },
+      {
+        id: 'sabuk_kuiper',
+        name: 'Sabuk Kuiper & Awan Oort',
+        meta: 'Di luar Neptunus',
+        fact: 'Sabuk Kuiper adalah cincin objek es di luar Neptunus, tempat Pluto, Haumea, dan Makemake; lebih jauh lagi ada piringan tersebar tempat Eris berada. Awan Oort yang jauh lebih luas diperkirakan menjadi sumber sebagian besar komet berperiode panjang.',
       },
       {
         id: 'zona_luar',
@@ -143,6 +149,22 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       {
         title: 'Mengapa planet tidak jatuh ke Matahari?',
         body: 'Planet terus "jatuh" ke arah Matahari karena gravitasi, tetapi mereka juga bergerak menyamping dengan sangat cepat. Gabungan tarikan dan gerak menyamping itu membuat planet terus mengelilingi Matahari. Semakin dekat ke Matahari, semakin cepat planet harus bergerak agar tetap di orbitnya.',
+      },
+      {
+        title: 'Ceres, Vesta, dan Sabuk Asteroid',
+        body: 'Di antara Mars dan Jupiter terdapat jutaan asteroid. Ceres adalah yang terbesar dan cukup bulat untuk disebut planet katai. Vesta dan Pallas lebih kecil dan bentuknya tidak sepenuhnya bulat. Asteroid adalah batuan di angkasa, meteoroid adalah pecahan yang lebih kecil, meteor adalah cahaya saat pecahan itu terbakar di atmosfer, dan meteorit adalah sisa yang sampai ke permukaan Bumi.',
+      },
+      {
+        title: 'Planet katai lain',
+        body: 'Selain Pluto dan Ceres, IAU juga mengakui Eris, Haumea, dan Makemake sebagai planet katai. Eris sedikit lebih kecil dari Pluto tetapi lebih masif. Haumea dan Makemake mengorbit di Sabuk Kuiper, sedangkan Eris berada di wilayah yang lebih jauh, disebut piringan tersebar (scattered disc).',
+      },
+      {
+        title: 'Komet',
+        body: 'Komet adalah bongkahan es, debu, dan batuan. Saat mendekati Matahari, esnya menguap dan membentuk kepala serta ekor yang selalu menunjuk menjauhi Matahari. Komet Halley kembali kira-kira setiap 76 tahun. Komet berperiode panjang diperkirakan berasal dari Awan Oort yang sangat jauh.',
+      },
+      {
+        title: 'Heliosfer',
+        body: 'Angin surya meniup gelembung raksasa di sekitar Tata Surya yang disebut heliosfer. Di tepinya, angin surya bertemu angin dari bintang lain. Wahana Voyager 1 dan Voyager 2 sudah melewati batas itu dan kini berada di ruang antarbintang.',
       },
     ],
   },
@@ -358,6 +380,37 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     ],
     funFact:
       'Phobos perlahan mendekati Mars sekitar 1,8 meter setiap 100 tahun. Dalam ~50 juta tahun, gaya pasang surut Mars diperkirakan akan memecah Phobos menjadi cincin berbatu!',
+  },
+
+  ceres: {
+    id: 'ceres',
+    name: 'Ceres (Planet Katai)',
+    shortName: 'Ceres*',
+    icon: '🪨',
+    category: 'Planet Katai (Sabuk Asteroid)',
+    subtitle: 'Objek terbesar di Sabuk Asteroid, antara Mars dan Jupiter',
+    color: '#d6d3d1',
+    diameterKm: 939,
+    orbitR: 28.4,
+    visualSize: 0.62,
+    orbitSpeed: 0.38,
+    rotationSpeed: 0.7,
+    axialTiltDeg: 4,
+    isDwarf: true,
+    desc: 'Ceres adalah planet katai di Sabuk Asteroid dan satu-satunya planet katai di Tata Surya bagian dalam. Permukaannya berbatu dan berdebu, dengan bintik-bintik garam cerah di Kawah Occator. Di bawah keraknya diduga tersimpan air asin.',
+    stats: [
+      { label: 'Jarak ke Matahari', value: '414 Juta km (2,77 SA)' },
+      { label: 'Diameter', value: '939 km (0,07× Bumi)' },
+      { label: 'Kala Revolusi', value: '4,6 Tahun Bumi' },
+      { label: 'Satelit Alami', value: '0 Satelit' },
+    ],
+    satHeading: 'Satelit Alami',
+    satTotal: '0 Satelit Alami',
+    noMoonReason:
+      'Ceres tidak memiliki satelit alami yang diketahui. Ia sendiri adalah objek terbesar di antara jutaan asteroid di antara Mars dan Jupiter.',
+    moons: [],
+    funFact:
+      'Wahana Dawn mengorbit Ceres pada 2015 dan menemukan bintik putih yang ternyata endapan garam. Ceres menyimpan sekitar sepertiga massa seluruh Sabuk Asteroid!',
   },
 
   jupiter: {
@@ -747,6 +800,7 @@ export const PLANET_IDS: PlanetBodyId[] = [
   'venus',
   'bumi',
   'mars',
+  'ceres',
   'jupiter',
   'saturnus',
   'uranus',

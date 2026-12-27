@@ -281,6 +281,23 @@ export function createPlanetTexture(id: PlanetBodyId): THREE.CanvasTexture {
       ctx.ellipse(w * (0.15 + rng() * 0.7), h * (0.2 + rng() * 0.6), 24 + rng() * 45, 2.5, 0, 0, Math.PI * 2);
       ctx.fill();
     }
+  } else if (id === 'ceres') {
+    ctx.fillStyle = '#6b645c';
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 220; i++) {
+      ctx.fillStyle = rng() > 0.55 ? 'rgba(42, 38, 34, 0.4)' : 'rgba(196, 186, 170, 0.28)';
+      ctx.beginPath();
+      ctx.arc(rng() * w, rng() * h, 4 + rng() * 18, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Occator bright salt deposits
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.arc(w * 0.58, h * 0.46, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(w * 0.61, h * 0.49, 7, 0, Math.PI * 2);
+    ctx.fill();
   } else if (id === 'pluto') {
     ctx.fillStyle = '#8c735b';
     ctx.fillRect(0, 0, w, h);
