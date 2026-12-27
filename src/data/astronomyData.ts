@@ -79,11 +79,11 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Kelompok Lokal',
-        body: 'Bimasakti tidak sendirian. Bersama Galaksi Andromeda, Awan Magellan Besar, Awan Magellan Kecil, dan puluhan galaksi katai, ia membentuk Kelompok Lokal. Andromeda adalah tetangga spiral terbesar kita, berjarak sekitar 2,5 juta tahun cahaya.',
+        body: 'Bimasakti tidak sendirian. Bersama Galaksi Andromeda, Galaksi Triangulum (M33), Awan Magellan Besar, Awan Magellan Kecil, dan puluhan galaksi katai, ia membentuk Kelompok Lokal. Andromeda adalah tetangga spiral terbesar kita, berjarak sekitar 2,5 juta tahun cahaya.',
       },
       {
         title: 'Tabrakan dengan Andromeda',
-        body: 'Andromeda sedang mendekati Bimasakti. Dalam sekitar 4 sampai 5 miliar tahun, kedua galaksi diperkirakan akan bergabung. Bintang-bintang hampir tidak saling bertabrakan karena jarak antarbintang sangat jauh, tetapi bentuk kedua galaksi akan berubah menjadi satu galaksi yang lebih besar.',
+        body: 'Andromeda sedang mendekati Bimasakti. Dulu tabrakan dalam 4–5 miliar tahun dianggap hampir pasti, tetapi penelitian tahun 2025 dengan data Hubble dan Gaia memperkirakan peluang keduanya bertabrakan dalam 10 miliar tahun hanya sekitar 50%. Jika keduanya bergabung, bintang-bintang hampir tidak saling bertabrakan karena jarak antarbintang sangat jauh, tetapi bentuk galaksi akan berubah menjadi satu galaksi yang lebih besar.',
       },
       {
         title: 'Bagaimana astronom memetakan galaksi dari dalam?',
@@ -316,7 +316,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Mengapa ada musim?',
-        body: 'Musim terjadi karena sumbu Bumi miring sekitar 23,4°, bukan karena Bumi kadang lebih dekat ke Matahari. Saat belahan Bumi condong ke Matahari, siang lebih lama dan Matahari lebih tinggi di langit, sehingga cuaca lebih hangat. Indonesia dekat khatulistiwa, jadi perubahan musimnya lebih terasa sebagai musim hujan dan kemarau.',
+        body: 'Musim terjadi karena sumbu Bumi miring sekitar 23,4°, bukan karena Bumi kadang lebih dekat ke Matahari. Saat belahan Bumi condong ke Matahari, siang lebih lama dan Matahari lebih tinggi di langit, sehingga cuaca lebih hangat. Karena Indonesia dekat khatulistiwa, suhu sepanjang tahun relatif stabil, sementara pergantian musim hujan dan kemarau lebih dipengaruhi oleh angin muson.',
       },
       {
         title: 'Gerhana Matahari dan gerhana Bulan',
@@ -324,7 +324,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       },
       {
         title: 'Mengapa bentuk Bulan berubah?',
-        body: 'Bulan tidak memancarkan cahaya sendiri; kita melihat bagian yang disinari Matahari. Saat Bulan mengelilingi Bumi, bagian yang terang itu berubah: bulan baru, sabit, perbani, lalu purnama. Fase Bulan berulang kira-kira setiap 29,5 hari.',
+        body: 'Bulan tidak memancarkan cahaya sendiri; kita melihat bagian yang disinari Matahari. Saat Bulan mengelilingi Bumi, bagian yang terang itu berubah: bulan baru, sabit, perbani, lalu purnama. Fase Bulan berulang kira-kira setiap 29,5 hari—lebih lama dari 27,3 hari karena selama Bulan mengorbit, Bumi juga bergerak mengelilingi Matahari.',
       },
     ],
   },

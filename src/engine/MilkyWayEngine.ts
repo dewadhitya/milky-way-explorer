@@ -73,6 +73,7 @@ export class MilkyWayEngine {
   private sgrAWorldPos = new THREE.Vector3();
   private perseusLocal = new THREE.Vector3();
   private scutumLocal = new THREE.Vector3();
+  private haloLocal = new THREE.Vector3();
 
   // Planets & clickable meshes
   private planetNodes = new Map<PlanetBodyId, PlanetNode>();
@@ -272,6 +273,7 @@ export class MilkyWayEngine {
     const scuPt = spiral(barAngle, 0.19, 0.29, 2.85);
     this.perseusLocal.set(perPt.x * unit, 0, perPt.z * unit);
     this.scutumLocal.set(scuPt.x * unit, 0, scuPt.z * unit);
+    this.haloLocal.set(-0.62 * unit, 0.24 * unit, 0.55 * unit);
 
     // 1. 12,500 GPU Stars (Bulge, Bar, 4 Spiral Arms, Orion Spur, Halo)
     const starPositions: number[] = [];
@@ -905,6 +907,13 @@ export class MilkyWayEngine {
         moonId: 'scutum',
         title: 'Lengan Scutum–Centaurus',
         color: '#c4b5fd',
+      });
+      pushProjected(this.haloLocal.clone().add(this.sgrAWorldPos), -12, {
+        key: 'gal-halo',
+        targetId: 'bimasakti',
+        moonId: 'halo',
+        title: 'Halo & Gugus Bola',
+        color: '#a5f3fc',
       });
     } else if (this.zoom < 68) {
       // Skala 2: Solar System Planets
