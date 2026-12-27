@@ -46,6 +46,12 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     ],
     funFact:
       'Cahaya membutuhkan waktu lebih dari 100.000 tahun untuk melintasi Bimasakti dari ujung ke ujung, padahal kecepatan cahaya mencapai 300.000 km per detik!',
+    lessons: [
+      {
+        title: 'Apa itu tahun cahaya?',
+        body: 'Tahun cahaya adalah jarak yang ditempuh cahaya dalam satu tahun, sekitar 9,46 triliun km. Satuan ini dipakai untuk jarak antarbintang dan antargalaksi. Cahaya dari Matahari hanya butuh sekitar 8 menit untuk sampai ke Bumi, tetapi cahaya dari bintang tetangga terdekat, Proxima Centauri, butuh lebih dari 4 tahun.',
+      },
+    ],
   },
 
   tatasurya: {
@@ -87,6 +93,20 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     ],
     funFact:
       'Sesuai Hukum Ketiga Kepler, semakin dekat sebuah planet ke Matahari, semakin cepat laju orbitnya: Merkurius melesat ~47 km/detik, sedangkan Neptunus ~5,4 km/detik!',
+    lessons: [
+      {
+        title: 'Satuan astronomi (SA)',
+        body: 'Satu satuan astronomi adalah jarak rata-rata Bumi ke Matahari, sekitar 149,6 juta km. Jarak planet di Tata Surya biasanya ditulis dalam SA: Merkurius ~0,39 SA, Jupiter ~5,2 SA, dan Neptunus ~30 SA. Tahun cahaya terlalu besar untuk jarak di dalam Tata Surya.',
+      },
+      {
+        title: 'Skala Tata Surya yang sebenarnya',
+        body: 'Di tampilan 3D, planet diperbesar dan dirapatkan supaya mudah dilihat. Jika Matahari sebesar bola sepak, Bumi hanya sebesar butiran merica dan berjarak sekitar 25 meter. Neptunus akan berada ratusan meter jauhnya. Ruang di antara planet hampir seluruhnya kosong.',
+      },
+      {
+        title: 'Mengapa planet tidak jatuh ke Matahari?',
+        body: 'Planet terus "jatuh" ke arah Matahari karena gravitasi, tetapi mereka juga bergerak menyamping dengan sangat cepat. Gabungan tarikan dan gerak menyamping itu membuat planet terus mengelilingi Matahari. Semakin dekat ke Matahari, semakin cepat planet harus bergerak agar tetap di orbitnya.',
+      },
+    ],
   },
 
   matahari: {
@@ -229,6 +249,24 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     ],
     funFact:
       'Bulan terkunci secara pasang surut (tidally locked) terhadap Bumi: kala rotasinya sama persis dengan kala revolusinya (27,3 hari), sehingga Bulan selalu memperlihatkan wajah yang sama ke Bumi!',
+    lessons: [
+      {
+        title: 'Siang, malam, dan satu tahun',
+        body: 'Bumi berotasi pada porosnya sekali setiap sekitar 24 jam, sehingga kita mengalami siang dan malam. Bumi juga mengelilingi Matahari sekali setiap 365,25 hari, itulah satu tahun. Rotasi mengatur hari, revolusi mengatur tahun.',
+      },
+      {
+        title: 'Mengapa ada musim?',
+        body: 'Musim terjadi karena sumbu Bumi miring sekitar 23,4°, bukan karena Bumi kadang lebih dekat ke Matahari. Saat belahan Bumi condong ke Matahari, siang lebih lama dan Matahari lebih tinggi di langit, sehingga cuaca lebih hangat. Indonesia dekat khatulistiwa, jadi perubahan musimnya lebih terasa sebagai musim hujan dan kemarau.',
+      },
+      {
+        title: 'Gerhana Matahari dan gerhana Bulan',
+        body: 'Gerhana Matahari terjadi saat Bulan berada di antara Bumi dan Matahari, sehingga bayangan Bulan jatuh ke Bumi. Gerhana Bulan terjadi saat Bumi berada di antara Matahari dan Bulan, sehingga Bulan masuk ke bayangan Bumi. Gerhana tidak terjadi setiap bulan karena orbit Bulan sedikit miring.',
+      },
+      {
+        title: 'Mengapa bentuk Bulan berubah?',
+        body: 'Bulan tidak memancarkan cahaya sendiri; kita melihat bagian yang disinari Matahari. Saat Bulan mengelilingi Bumi, bagian yang terang itu berubah: bulan baru, sabit, perbani, lalu purnama. Fase Bulan berulang kira-kira setiap 29,5 hari.',
+      },
+    ],
   },
 
   mars: {

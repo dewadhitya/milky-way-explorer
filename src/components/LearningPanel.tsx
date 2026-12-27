@@ -99,6 +99,23 @@ export function LearningPanel({
       {/* Main Description */}
       <p className="text-sm sm:text-[15px] leading-relaxed text-white/90">{data.desc}</p>
 
+      {data.lessons && data.lessons.length > 0 && (
+        <section className="space-y-2.5">
+          <h3 className="text-base font-semibold text-white">📚 Pelajari Lebih Lanjut</h3>
+          <div className="space-y-2">
+            {data.lessons.map((lesson) => (
+              <article
+                key={lesson.title}
+                className="p-3.5 rounded-2xl bg-white/5 border border-white/12 space-y-1"
+              >
+                <h4 className="text-sm font-extrabold text-amber-200">{lesson.title}</h4>
+                <p className="text-sm leading-relaxed text-white/85">{lesson.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Physical Metrics 2x2 Grid */}
       <div className="grid grid-cols-2 gap-2">
         {data.stats.map((st, i) => (
