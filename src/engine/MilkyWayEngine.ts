@@ -73,6 +73,7 @@ export class MilkyWayEngine {
   private sgrAWorldPos = new THREE.Vector3();
   private perseusLocal = new THREE.Vector3();
   private scutumLocal = new THREE.Vector3();
+  private haloLocal = new THREE.Vector3();
 
   // Planets & clickable meshes
   private planetNodes = new Map<PlanetBodyId, PlanetNode>();
@@ -272,6 +273,7 @@ export class MilkyWayEngine {
     const scuPt = spiral(barAngle, 0.19, 0.29, 2.85);
     this.perseusLocal.set(perPt.x * unit, 0, perPt.z * unit);
     this.scutumLocal.set(scuPt.x * unit, 0, scuPt.z * unit);
+    this.haloLocal.set(-0.62 * unit, 0.24 * unit, 0.55 * unit);
 
     // 1. 12,500 GPU Stars (Bulge, Bar, 4 Spiral Arms, Orion Spur, Halo)
     const starPositions: number[] = [];
@@ -688,11 +690,22 @@ export class MilkyWayEngine {
     }
     const astGeo = new THREE.BufferGeometry();
     astGeo.setAttribute('position', new THREE.BufferAttribute(astPos, 3));
+    const astTex = createGlowSpriteTexture(
+      [
+        [0, 'rgba(226, 232, 240, 1)'],
+        [0.55, 'rgba(148, 163, 184, 0.9)'],
+        [1, 'rgba(148, 163, 184, 0)'],
+      ],
+      32,
+    );
     this.asteroidMat = new THREE.PointsMaterial({
-      color: '#94a3b8',
-      size: 0.28,
+      color: '#cbd5e1',
+      map: astTex,
+      size: 0.34,
       transparent: true,
       opacity: 0.7,
+      depthWrite: false,
+      alphaTest: 0.05,
     });
     const astBelt = new THREE.Points(astGeo, this.asteroidMat);
     astBelt.name = 'asteroidBelt';
@@ -798,6 +811,9 @@ export class MilkyWayEngine {
       this.sunBeaconSprite.scale.setScalar(165 * pulse);
       (this.sunBeaconSprite.material as THREE.SpriteMaterial).opacity = beaconFade;
     }
+
+    const beltFade = this.focusPlanetId === 'ceres' ? 1 - smoothstep(64, 78, this.zoom) * 0.72 : 1;
+    this.asteroidMat.opacity = 0.7 * beltFade;
 
     // =========================================================================
     // SEAMLESS 3-SCALE CAMERA TRAJECTORY
@@ -905,6 +921,13 @@ export class MilkyWayEngine {
         moonId: 'scutum',
         title: 'Lengan Scutum–Centaurus',
         color: '#c4b5fd',
+      });
+      pushProjected(this.haloLocal.clone().add(this.sgrAWorldPos), -12, {
+        key: 'gal-halo',
+        targetId: 'bimasakti',
+        moonId: 'halo',
+        title: 'Halo & Gugus Bola',
+        color: '#a5f3fc',
       });
     } else if (this.zoom < 68) {
       // Skala 2: Solar System Planets
