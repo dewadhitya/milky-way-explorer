@@ -19,6 +19,11 @@ export interface StatItem {
   value: string;
 }
 
+export interface KnowledgeLesson {
+  title: string;
+  body: string;
+}
+
 export interface NaturalSatellite {
   id: string;
   name: string;
@@ -63,6 +68,8 @@ export interface CelestialTopic {
   noMoonReason?: string;
   moons: NaturalSatellite[];
   funFact: string;
+  /** Extra classroom lessons shown in the learning panel */
+  lessons?: KnowledgeLesson[];
 }
 
 export interface ProjectedLabel {
