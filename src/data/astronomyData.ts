@@ -194,16 +194,16 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
     satTotal: 'Mengikat 8 Planet',
     moons: [
       {
-        id: 'sun_core',
-        name: 'Inti & Fotosfer',
-        meta: 'Permukaan Tampak',
-        fact: 'Fotosfer adalah lapisan bercahaya Matahari tempat munculnya granulasi plasma dan bintik matahari (sunspots) akibat konsentrasi medan magnet.',
+        id: 'sun_inner',
+        name: 'Inti, Zona Radiasi & Konveksi',
+        meta: 'Lapisan Dalam',
+        fact: 'Di inti, fusi nuklir mengubah hidrogen menjadi helium. Energi lalu merambat perlahan lewat zona radiasi, kemudian naik melalui aliran plasma panas di zona konveksi menuju permukaan.',
       },
       {
-        id: 'sun_inner',
-        name: 'Zona Radiasi & Konveksi',
-        meta: 'Lapisan Dalam',
-        fact: 'Di zona radiasi, energi merambat sangat lambat sebagai foton yang terus diserap dan dipancarkan ulang. Di zona konveksi, plasma panas naik dan plasma dingin turun, membawa energi ke permukaan.',
+        id: 'sun_core',
+        name: 'Fotosfer',
+        meta: 'Permukaan Tampak',
+        fact: 'Fotosfer adalah lapisan bercahaya Matahari yang kita lihat dari Bumi, tempat munculnya granulasi plasma dan bintik matahari (sunspots) akibat konsentrasi medan magnet.',
       },
       {
         id: 'sun_corona',
