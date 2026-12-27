@@ -464,6 +464,7 @@ export class MilkyWayEngine {
       venus: 2.35,
       bumi: 4.15,
       mars: 5.5,
+      ceres: 1.15,
       jupiter: 0.65,
       saturnus: 2.7,
       uranus: 4.6,

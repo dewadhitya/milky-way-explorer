@@ -6,6 +6,7 @@ export type BodyId =
   | 'venus'
   | 'bumi'
   | 'mars'
+  | 'ceres'
   | 'jupiter'
   | 'saturnus'
   | 'uranus'
