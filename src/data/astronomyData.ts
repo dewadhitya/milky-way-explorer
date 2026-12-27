@@ -17,7 +17,7 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       { label: '1 Tahun Galaktik', value: '225 – 250 Juta thn' },
     ],
     satHeading: 'Struktur Utama Galaksi (Klik untuk Detail)',
-    satTotal: '4 Lengan Utama + Lengan Orion',
+    satTotal: 'Lengan spiral, halo, dan pusat galaksi',
     moons: [
       {
         id: 'sgra',
@@ -43,6 +43,24 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
         meta: 'Lengan Spiral Utama',
         fact: 'Lengan spiral utama yang memancar langsung dari ujung batang bintang (galactic bar) di bagian dalam Bimasakti.',
       },
+      {
+        id: 'norma',
+        name: 'Lengan Norma',
+        meta: 'Lengan Spiral Dalam',
+        fact: 'Lengan spiral di bagian dalam Bimasakti, lebih dekat ke pusat galaksi daripada Lengan Orion. Wilayah ini kaya gas dan daerah pembentukan bintang, tetapi sulit diamati dari Bumi karena terhalang debu.',
+      },
+      {
+        id: 'outer',
+        name: 'Lengan Luar',
+        meta: 'Lengan Spiral Terluar',
+        fact: 'Lengan di tepi piringan Bimasakti. Bintang dan gas di sini lebih jarang daripada di lengan dalam, sehingga tepian galaksi tampak lebih redup.',
+      },
+      {
+        id: 'halo',
+        name: 'Halo & Gugus Bola',
+        meta: 'Selubung galaksi',
+        fact: 'Halo adalah wilayah hampir bulat di sekitar piringan galaksi. Di dalamnya terdapat gugus bola: kumpulan ratusan ribu bintang tua yang mengorbit pusat Bimasakti.',
+      },
     ],
     funFact:
       'Cahaya membutuhkan waktu lebih dari 100.000 tahun untuk melintasi Bimasakti dari ujung ke ujung, padahal kecepatan cahaya mencapai 300.000 km per detik!',
@@ -50,6 +68,26 @@ export const ASTRONOMY_DATA: Record<BodyId, CelestialTopic> = {
       {
         title: 'Apa itu tahun cahaya?',
         body: 'Tahun cahaya adalah jarak yang ditempuh cahaya dalam satu tahun, sekitar 9,46 triliun km. Satuan ini dipakai untuk jarak antarbintang dan antargalaksi. Cahaya dari Matahari hanya butuh sekitar 8 menit untuk sampai ke Bumi, tetapi cahaya dari bintang tetangga terdekat, Proxima Centauri, butuh lebih dari 4 tahun.',
+      },
+      {
+        title: 'Bagian-bagian Bimasakti',
+        body: 'Bimasakti punya piringan tipis tempat sebagian besar bintang dan gas berada, batang bintang di tengah, tonjolan pusat, serta halo yang lebih luas. Lengan spiral adalah jalur padat di piringan, tempat banyak bintang muda lahir.',
+      },
+      {
+        title: 'Materi gelap',
+        body: 'Bintang dan gas yang kita lihat hanyalah sebagian kecil massa galaksi. Materi gelap tidak memancarkan cahaya, tetapi gravitasinya menahan bintang di tepi galaksi agar tidak terlempar keluar. Tanpa materi gelap, Bimasakti akan berputar jauh lebih lambat di bagian luarnya.',
+      },
+      {
+        title: 'Kelompok Lokal',
+        body: 'Bimasakti tidak sendirian. Bersama Galaksi Andromeda, Awan Magellan Besar, Awan Magellan Kecil, dan puluhan galaksi katai, ia membentuk Kelompok Lokal. Andromeda adalah tetangga spiral terbesar kita, berjarak sekitar 2,5 juta tahun cahaya.',
+      },
+      {
+        title: 'Tabrakan dengan Andromeda',
+        body: 'Andromeda sedang mendekati Bimasakti. Dalam sekitar 4 sampai 5 miliar tahun, kedua galaksi diperkirakan akan bergabung. Bintang-bintang hampir tidak saling bertabrakan karena jarak antarbintang sangat jauh, tetapi bentuk kedua galaksi akan berubah menjadi satu galaksi yang lebih besar.',
+      },
+      {
+        title: 'Bagaimana astronom memetakan galaksi dari dalam?',
+        body: 'Kita tinggal di dalam Bimasakti, jadi kita tidak bisa memotretnya dari luar. Debu antarbintang juga menutupi banyak cahaya tampak. Astronom memakai gelombang radio, inframerah, dan gerak bintang untuk menyusun peta lengan spiral, pusat galaksi, dan posisi Matahari.',
       },
     ],
   },
